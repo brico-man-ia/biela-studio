@@ -31,4 +31,5 @@ Aprendizaje del primer lanzamiento: un plano estático de gameplay con rectángu
 - **Montaje dinámico multi-escena** (cortes cada 3–6 s, movimiento *Ken Burns* / zoom en arte editorial y gameplay real en primer plano).
 - **Tipografía cuidada:** titulares con contorno/sombra nítida y banda sutil translúcida (sin bloques negros toscos) + barra de progreso superior en latón.
 - **Veto obligatorio de `youtube-qa`:** ningún vídeo se sube vía `pipelines/youtube/upload_youtube.py` sin `youtube-qa-verdict.json = APPROVED` + inspección visual real de fotogramas (`qa-frames/`).
+- **Pulcritud estricta del canal (cero basura ni duplicados):** si se publica una versión mejorada (v2) de un vídeo/Short, la versión anterior **se elimina del canal mediante la API** antes o inmediatamente después. Nunca dejar pruebas, duplicados ni descartes visibles en `@bielastudiodev`.
 - **Ciclo semanal guiado por datos:** `pipelines/youtube/fetch_analytics.py` descarga retención media, vistas y comentarios reales en `reports/youtube-metrics.json` para mejorar tanto la edición de los próximos vídeos como los propios juegos.
