@@ -1,0 +1,34 @@
+{
+  "game_slug": "<slug>",
+  "version": "0.1.0",
+  "commit_sha": "<git-sha>",
+  "tested_at": "YYYY-MM-DDTHH:MM:SSZ",
+  "status": "BLOCKED",
+  "summary": "Plantilla base. Sustituir por veredicto real tras ejecutar Playwright sobre dist/.",
+  "environment": {
+    "browser": "chromium",
+    "viewport": "960x600"
+  },
+  "checks": {
+    "QA-01_clean_load": false,
+    "QA-02_real_start": false,
+    "QA-03_real_gameplay": false,
+    "QA-04_gameover_restart": false,
+    "QA-05_performance": false,
+    "QA-06_visual_evidence": false,
+    "QA-07_audio_mute": false,
+    "QA-08_under_5_min": false
+  },
+  "metrics": {
+    "console_errors": 0,
+    "page_errors": 0,
+    "avg_fps": 0,
+    "bundle_size_kb": 0
+  },
+  "artifacts": [
+    "01-title.png",
+    "02-gameplay.png",
+    "03-action.png",
+    "04-gameover.png"
+  ]
+}

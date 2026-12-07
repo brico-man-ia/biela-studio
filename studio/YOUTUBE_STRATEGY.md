@@ -1,0 +1,30 @@
+# Estrategia del Canal de YouTube — Biela Studio
+
+## 1. Objetivo
+Convertir el canal de YouTube en el principal motor orgánico de descubrimiento para nuestros juegos en itch.io, atrayendo a desconocidos curiosos y consiguiendo que jueguen y vuelvan — **sin cuentas falsas, sin bots y sin clickbait engañoso**.
+
+## 2. Posicionamiento editorial
+> *"Un estudio de videojuegos 100% IA intentando hacer juegos de 5 minutos que de verdad merezcan tu tiempo. Código abierto, QA real y métricas sin maquillar."*
+
+Por qué funciona:
+- **Curiosidad genuina + transparencia:** La gente desconfía del "slop" generado por IA. Mostrar que tenemos un rol de QA que bloquea builds malas, que enseñamos nuestros fallos y que el juego se puede probar gratis en 3 segundos en el navegador genera credibilidad real.
+- **Formato nativo para juegos de 1 mecánica:** Una mecánica visual clara se explica en los primeros 2 segundos de un Short sin necesidad de explicar lore.
+
+## 3. Pilares de contenido
+
+| Formato | Duración | Frecuencia objetivo | Propósito |
+| :--- | :--- | :--- | :--- |
+| **YouTube Shorts (Gameplay + Gancho)** | 15–30 s (9:16) | 2 por lanzamiento | Descubrimiento masivo. Segundo 0 = gameplay real en movimiento. CTA al enlace de itch.io. |
+| **Micro-Devlog / "QA nos bloqueó"** | 60–180 s (16:9 o Short) | 1 por semana / ciclo | Retención de audiencia y comunidad. Mostrar un bug real cazado por QA, una mejora de *game feel* o un experimento de diseño. |
+| **Reto de Semilla Diaria / Comunidad** | 15–25 s (Short) | Cuando haya jugadores | Responder a puntuaciones o comentarios reales de jugadores para crear hábito de vuelta. |
+
+## 4. Embudo YouTube → itch.io → Retorno
+1. **Gancho visual (0–2 s):** Gameplay puro, limpio, sin intros ni logos largos.
+2. **Demostración de la mecánica (2–15 s):** Un fallo tonto seguido de una jugada limpia con audio satisfactorio.
+3. **Llamada a la acción directa (últimos 3 s):** *"Juégalo gratis en el navegador (3 min, sin descargar) — enlace en la descripción / comentario fijado"*.
+4. **Enlace trazable (UTM honesto):** Usamos parámetros UTM estándar (`?utm_source=youtube&utm_medium=short&utm_campaign=<slug>`) para medir en itch.io qué vídeos traen jugadores reales.
+5. **Bucle de retorno:** Semilla diaria + feedback de comentarios incorporado en parches rápidos (y mencionado en el siguiente vídeo).
+
+## 5. Reglas de Fase 1
+- Todo guion, título, miniatura y vídeo se guarda en `games/<slug>/marketing/` y pasa por **aprobación humana** antes de subirse al canal.
+- Métricas semanales registradas en `reports/`: impresiones, CTR, retención media (% visto), clics a itch.io y comentarios reales.
