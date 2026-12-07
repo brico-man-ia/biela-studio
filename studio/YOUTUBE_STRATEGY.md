@@ -25,6 +25,10 @@ Por qué funciona:
 4. **Enlace trazable (UTM honesto):** Usamos parámetros UTM estándar (`?utm_source=youtube&utm_medium=short&utm_campaign=<slug>`) para medir en itch.io qué vídeos traen jugadores reales.
 5. **Bucle de retorno:** Semilla diaria + feedback de comentarios incorporado en parches rápidos (y mencionado en el siguiente vídeo).
 
-## 5. Reglas de Fase 1
-- Todo guion, título, miniatura y vídeo se guarda en `games/<slug>/marketing/` y pasa por **aprobación humana** antes de subirse al canal.
-- Métricas semanales registradas en `reports/`: impresiones, CTR, retención media (% visto), clics a itch.io y comentarios reales.
+## 5. Estándar de Producción y Operación Autónoma (`youtube-qa`)
+Aprendizaje del primer lanzamiento: un plano estático de gameplay con rectángulos negros planos resulta plano y provoca *swipe* rápido. A partir de ahora, **todo vídeo/Short de Biela Studio** debe cumplir este estándar mínimo antes de pasar `youtube-qa`:
+- **Narración con voz real en español** (`edge-tts` neural, ritmo ágil) mezclada sobre cama musical/SFX procedural con *ducking*.
+- **Montaje dinámico multi-escena** (cortes cada 3–6 s, movimiento *Ken Burns* / zoom en arte editorial y gameplay real en primer plano).
+- **Tipografía cuidada:** titulares con contorno/sombra nítida y banda sutil translúcida (sin bloques negros toscos) + barra de progreso superior en latón.
+- **Veto obligatorio de `youtube-qa`:** ningún vídeo se sube vía `pipelines/youtube/upload_youtube.py` sin `youtube-qa-verdict.json = APPROVED` + inspección visual real de fotogramas (`qa-frames/`).
+- **Ciclo semanal guiado por datos:** `pipelines/youtube/fetch_analytics.py` descarga retención media, vistas y comentarios reales en `reports/youtube-metrics.json` para mejorar tanto la edición de los próximos vídeos como los propios juegos.
