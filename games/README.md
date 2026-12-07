@@ -20,4 +20,6 @@ games/<slug>/
 
 ## Juegos publicados / en producción
 
-*(Aún no hay juegos en desarrollo: pendiente de elección del primer concepto en [`studio/CONCEPTS.md`](../studio/CONCEPTS.md).)*
+| Juego | Slug | Estado | Mecánica | Duración |
+| :--- | :--- | :--- | :--- | :--- |
+| **Péndulo de Sal** (*Salt Pendulum*) | [`pendulo-de-sal`](pendulo-de-sal/GAME.md) | `QA APPROVED` (v0.1.0 — listo para publicación Fase 1) | 1 botón: acortar/alargar hilo de un péndulo | ≤ 3 min (180 s) |

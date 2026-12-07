@@ -21,7 +21,7 @@ Para no agotar recursos y mantener una cadencia sostenible, cada semana se divid
 
 | Bloque semanal | Peso estimado | Estrategia de ahorro |
 | :--- | :--- | :--- |
-| Diseño + Especificación | ~10% del cupo | GDD de 1 página, alcance cerrado antes de codificar |
+| Producto (PM) + Diseño | ~10% del cupo | Tesis de retención + GDD de 1 página, alcance cerrado antes de codificar |
 | Implementación + Arte/Audio | ~45% del cupo | HTML5 Canvas + Web Audio procedural, sin dependencias pesadas |
 | QA real (Playwright + capturas) | ~20% del cupo | Suite determinista automatizada, 1 ciclo de fix + re-test |
 | Marketing + YouTube + Informe | ~25% del cupo | Reutilizar capturas/vídeos de QA para Shorts y ficha de itch.io |

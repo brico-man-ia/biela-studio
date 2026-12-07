@@ -11,9 +11,9 @@ Una *biela* transforma un movimiento lineal simple en rotación continua. Ese es
 
 | Área | Estado | Detalle |
 | :--- | :--- | :--- |
-| Identidad del estudio | Propuesto | **Biela Studio** (pendiente de visto bueno) |
-| Conceptos de juego | 3 propuestas | Ver [`studio/CONCEPTS.md`](studio/CONCEPTS.md) |
-| Roles del estudio | Definidos | 5 roles con QA con poder de veto ([`studio/ROLES.md`](studio/ROLES.md)) |
+| Identidad del estudio | Aprobado | **Biela Studio** |
+| Juego #1 | En producción | **Péndulo de Sal** ([`games/pendulo-de-sal/`](games/pendulo-de-sal/)) |
+| Roles del estudio | Definidos (6) | Product Manager, Diseño, Código, Arte/Sonido, QA (veto) y Marketing/YouTube ([`studio/ROLES.md`](studio/ROLES.md)) |
 | Pipeline itch.io (`butler`) | Preparado | Script con bloqueo QA y declaración de IA ([`pipelines/butler/deploy_itch.sh`](pipelines/butler/deploy_itch.sh)) |
 | Estrategia YouTube | Definida | Canal transparente + Shorts de gameplay ([`studio/YOUTUBE_STRATEGY.md`](studio/YOUTUBE_STRATEGY.md)) |
 | Informes semanales | Activo | [Semana 0 — Fundación](reports/week-00-foundation.md) |

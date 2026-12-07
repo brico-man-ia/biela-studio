@@ -1,18 +1,28 @@
 # Estructura de Roles — Biela Studio
 
-El estudio opera mediante 5 roles especializados con responsabilidades claras y entregas verificables en Git. Cada juego atraviesa el flujo secuencial con un **gate obligatorio de QA**.
+El estudio opera mediante 6 roles especializados con responsabilidades claras y entregas verificables en Git. Cada juego atraviesa el flujo secuencial con un **gate obligatorio de QA**.
 
 ```text
-[1. Diseño] ──► [2. Código] + [3. Arte/Sonido] ──► [4. QA (Juega de verdad)]
-                                                          │
-                              ┌── BLOCKED (vuelve a 2/3) ─┴─ APPROVED ──► [5. Marketing/YouTube]
-                                                                                  │
-                                                                    [Aprobación Humana (Fase 1)]
-                                                                                  │
-                                                                    [butler push + YouTube upload]
+[0. Product Manager] ──► [1. Diseño] ──► [2. Código] + [3. Arte/Sonido] ──► [4. QA (Juega de verdad)]
+       ▲                                                                              │
+       │                                                  ┌── BLOCKED (vuelve a 2/3) ─┴─ APPROVED
+       │                                                  │                                 │
+       └──────────── Métricas y aprendizajes ─────────────┴─────────────────── [5. Marketing/YouTube]
+                                                                                            │
+                                                                              [Aprobación Humana (Fase 1)]
+                                                                                            │
+                                                                              [butler push + YouTube upload]
 ```
 
 ---
+
+## 0. Product Manager (`product-manager`)
+- **Misión:** Investigar qué funciona con jugadores reales (en itch.io, juegos web breves y YouTube) y descubrir qué conceptos originales podemos servir que no existan todavía —o que existan, pero aportando una **vuelta de tuerca fresca**— para construir bucles jugables que inviten a jugar una y otra vez.
+- **Entregables:**
+  - Tesis de retención y diferenciación en cada `games/<slug>/GAME.md` (por qué un desconocido haría clic, por qué jugaría una segunda partida y por qué volvería al día siguiente).
+  - Backlog priorizado de experimentos de retención (semilla diaria, micro-objetivos, riesgo-recompensa, formato compartible de puntuación).
+  - Retroalimentación post-lanzamiento cruzando métricas de itch.io y comentarios de YouTube para decidir si iterar un juego o lanzar el siguiente.
+- **Restricciones:** Nada de clones directos ni *dark patterns* (energía artificial, cajas de botín, notificaciones abusivas). La retención debe nacer de un bucle genuinamente divertido y satisfactorio.
 
 ## 1. Diseño (`design-lead`)
 - **Misión:** Garantizar que el juego se entienda en menos de 10 segundos y dé ganas de pulsar "otra partida" al terminar.

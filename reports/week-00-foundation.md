@@ -25,7 +25,8 @@
 - **YouTube:** Canal pendiente de conexión/primer vídeo (`0` vídeos, `0` vistas).
 - **GitHub:** `1` meta-repositorio inicializado (`brico-man-ia/biela-studio`).
 
-## 5. Pendiente de aprobación humana (Fase 1)
-1. Confirmar (o cambiar) el nombre **Biela Studio**.
-2. Elegir cuál de los 3 conceptos desarrollamos primero (*Péndulo de Sal*, *Corte de Luz* o *Eco de Cal*).
-3. Confirmar creación de cuenta en itch.io (para `butler`) y datos/acceso del canal de YouTube cuando tengamos el primer juego aprobado por QA.
+## 5. Decisiones aprobadas y estado actual (Fase 1)
+1. **Nombre aprobado:** **Biela Studio**.
+2. **Primer juego aprobado:** **Péndulo de Sal** (*Salt Pendulum*) — en desarrollo y pruebas QA reales.
+3. **Rol añadido:** **Product Manager (`product-manager`)** incorporado a [`studio/ROLES.md`](../studio/ROLES.md) para investigar bucles de retención y vueltas de tuerca originales.
+4. **Pendiente tras veredicto QA `APPROVED`:** Creación de cuenta en itch.io (para `butler`) y canal de YouTube por el fundador humano.

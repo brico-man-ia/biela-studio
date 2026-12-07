@@ -1,0 +1,40 @@
+{
+  "game_slug": "pendulo-de-sal",
+  "version": "0.1.0",
+  "commit_sha": "409b8f5",
+  "tested_at": "2026-12-07T19:35:33Z",
+  "status": "APPROVED",
+  "summary": "Todas las pruebas QA pasaron (300 pts, 3 cristales, 59.7 FPS medios, 0 errores).",
+  "environment": {
+    "browser": "chromium-headless",
+    "viewport": "960x600 + 390x844"
+  },
+  "checks": {
+    "QA-01_clean_load": true,
+    "QA-02_real_start": true,
+    "QA-03_real_gameplay": true,
+    "QA-04_gameover_restart": true,
+    "QA-05_performance": true,
+    "QA-06_visual_evidence": true,
+    "QA-07_audio_mute": true,
+    "QA-08_under_5_min": true
+  },
+  "metrics": {
+    "console_errors": 0,
+    "page_errors": 0,
+    "failed_requests": 0,
+    "avg_fps": 59.7,
+    "bundle_size_kb": 43.6,
+    "r_min_seen": 0.18,
+    "r_max_seen": 0.725,
+    "peak_score": 300,
+    "peak_crystals": 3
+  },
+  "artifacts": [
+    "screenshots/01-title.png",
+    "screenshots/02-gameplay.png",
+    "screenshots/03-action.png",
+    "screenshots/04-gameover.png",
+    "screenshots/05-mobile.png"
+  ]
+}
