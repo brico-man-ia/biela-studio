@@ -37,3 +37,13 @@ Aprendizaje del primer lanzamiento: un plano estático de gameplay con rectángu
 - **Veto obligatorio de `youtube-qa`:** ningún vídeo se sube vía `pipelines/youtube/upload_youtube.py` sin `youtube-qa-verdict.json = APPROVED` + inspección visual real de fotogramas (`qa-frames/`).
 - **Pulcritud estricta del canal (cero basura ni duplicados):** si se publica una versión mejorada (v2) de un vídeo/Short, la versión anterior **se elimina del canal mediante la API** antes o inmediatamente después. Nunca dejar pruebas, duplicados ni descartes visibles en `@bielastudiodev`.
 - **Ciclo semanal guiado por datos:** `pipelines/youtube/fetch_analytics.py` descarga retención media, vistas y comentarios reales en `reports/youtube-metrics.json` para mejorar tanto la edición de los próximos vídeos como los propios juegos.
+
+## 6. Estándar Creativo Nivel YouTube Real (Prohibido el "PowerPoint")
+Referencia competitiva obligatoria: vídeos y tráilers de estudios/canales indie reales de *gamedev* en YouTube (ritmo ágil, dirección de arte coherente, *motion graphics* reales y diseño sonoro trabajado). **Queda prohibido publicar presentaciones estáticas con `ffmpeg drawtext` y cajas negras planas.**
+
+Todo vídeo nuevo debe producirse con un motor de *motion graphics* real (p. ej. renderizado web HTML5/CSS/Canvas/SVG frame a frame o equivalente tipo Remotion) y cumplir:
+1. **Ritmo y montaje de verdad:** cortes visuales o cambios de plano cada **1.5–3.5 s** con transiciones animadas (*whip-pan*, barridos geométricos, *zoom-punch* en momentos clave), nunca una foto fija moviéndose 10 segundos seguidos.
+2. **Tipografía cinética y composición editorial:** tipografías modernas con animaciones de entrada/salida con curva física (*spring/ease-out*), jerarquía clara y cero texto pegado con `drawtext` crudo.
+3. **Gameplay elegido con criterio (highlights):** nunca grabar pulsaciones aleatorias; capturar jugadas reales emocionantes (rachas altas, esquivas al límite, impactos, pantallas de progreso real, código/QA en acción).
+4. **Diseño sonoro por capas:** además de voz en off natural, incluir *whooshes* en transiciones, golpes suaves de subgrave/relojería en cortes, SFX reales del juego sincronizados y música/ambiente con *sidechain/ducking* real.
+5. **Veto editorial de `youtube-qa`:** además de los 8 checks técnicos (`YTQA-01..08`), `youtube-qa` debe auditar el vídeo comparándolo mentalmente con un tráiler/devlog indie real de YouTube; si se siente básico, plano o amateur, **se bloquea (`BLOCKED`) y se rehace** antes de subir.

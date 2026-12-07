@@ -68,12 +68,12 @@ El estudio opera mediante **7 roles especializados** con responsabilidades clara
   - Análisis semanal de métricas (clics, retención, comentarios) para el informe semanal.
 - **Restricciones:** Cero spam, cero clickbait engañoso, cero cuentas falsas.
 
-## 6. QA de YouTube (`youtube-qa`) — **PODER DE VETO**
-- **Misión:** Auditar cada Short (`9:16`) y devlog (`16:9`) **como un espectador real en móvil** antes de que se suba al canal, bloqueando cualquier vídeo con fallos de encuadre, márgenes grises/negros muertos, solapamiento de subtítulos/HUD, audio mudo o ritmo plano.
+## 6. QA de YouTube (`youtube-qa`) — **PODER DE VETO (TÉCNICO + EDITORIAL)**
+- **Misión:** Auditar cada Short (`9:16`) y vídeo (`16:9`) **con el listón real de un canal indie profesional de YouTube**, bloqueando tanto fallos técnicos (encuadre, vibración, audio, aspecto incorrecto) como **calidad amateur** (sensación de PowerPoint, imágenes estáticas largas, `drawtext` tosco, gameplay soso o falta de ritmo/SFX).
 - **Qué hace en la práctica:**
-  - Ejecuta `pipelines/youtube/qa_video.py` sobre el `.mp4` candidato.
-  - Valida con `ffprobe` resolución exacta (`1080×1920` o `1920×1080`), códec `H.264`, FPS ≥ 24, duración en rango y nivel de audio audible (`> -35 dB`).
-  - Extrae fotogramas clave (`qa-frames/frame_01_hook.png`, `frame_02_mid.png`, `frame_03_late.png`, `frame_04_endcard.png`), comprueba automáticamente que no existen cuadrantes muertos ni barras asimétricas, y **revisa visualmente cada fotograma** antes de aprobar.
+  - Ejecuta `pipelines/youtube/qa_video.py` (`YTQA-01..08`: resolución/aspecto exacto, códec/FPS, duración, audio audible, cero cuadrantes muertos, sin pillarbox, contenido activo y sin vibración/jitter).
+  - Revisa visualmente los fotogramas clave (`qa-frames/`) y evalúa el nivel de producción frente al estándar de `studio/YOUTUBE_STRATEGY.md` (Sección 6): *motion graphics* reales, cortes ágiles, gameplay con momentos buenos y diseño sonoro trabajado.
+  - Si un vídeo parece "hecho con plantillas básicas" o no aguantaría 3 segundos en el feed de YouTube, **emite `BLOCKED`** aunque pase todos los checks técnicos.
 - **Entregables:**
   - `games/<slug>/marketing/youtube-qa-verdict.json` (`APPROVED` o `BLOCKED`).
   - Fotogramas auditados en `games/<slug>/marketing/assets/qa-frames/`.
