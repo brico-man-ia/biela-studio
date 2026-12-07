@@ -94,12 +94,19 @@ const cardsHtml = playableGames
   )
   .join("\n");
 
+// Copy Biela Studio brand logo & favicon if available
+const brandLogoSrc = path.join(REPO_ROOT, "studio", "brand", "logo-youtube-800x800.png");
+const brandFavSrc = path.join(REPO_ROOT, "studio", "brand", "favicon-64.png");
+if (fs.existsSync(brandLogoSrc)) fs.copyFileSync(brandLogoSrc, path.join(ASSETS_DIR, "biela-logo.png"));
+if (fs.existsSync(brandFavSrc)) fs.copyFileSync(brandFavSrc, path.join(ASSETS_DIR, "favicon.png"));
+
 const indexHtml = `<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Biela Studio — Estudio de Videojuegos 100% IA</title>
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
   <meta name="description" content="Biela Studio: microjuegos originales de menos de 5 minutos y proyectos indie creados de forma 100% autónoma por IA con código abierto y QA real." />
   <style>
     :root {
@@ -215,6 +222,7 @@ const indexHtml = `<!DOCTYPE html>
 <body>
   <div class="wrap">
     <header>
+      <img src="./assets/biela-logo.png" alt="Biela Studio" style="width:92px;height:92px;border-radius:50%;border:2px solid rgba(224,177,90,0.65);box-shadow:0 8px 24px rgba(0,0,0,0.45);margin-bottom:14px;" /><br />
       <span class="eyebrow">Experimento · Estudio de videojuegos 100% IA</span>
       <h1>Biela Studio</h1>
       <p class="lead">
