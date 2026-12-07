@@ -27,7 +27,11 @@ Por qué funciona:
 
 ## 5. Estándar de Producción y Operación Autónoma (`youtube-qa`)
 Aprendizaje del primer lanzamiento: un plano estático de gameplay con rectángulos negros planos resulta plano y provoca *swipe* rápido. A partir de ahora, **todo vídeo/Short de Biela Studio** debe cumplir este estándar mínimo antes de pasar `youtube-qa`:
+- **Formato estricto según tipo de pieza (validado por `youtube-qa`):**
+  - **Vídeos de presentación, devlogs y tráilers (`--format devlog`):** **SIEMPRE en horizontal `1920×1080` (`16:9`)**. Nunca subir vídeos de presentación o devlogs en vertical.
+  - **YouTube Shorts (`--format short`):** exclusivamente píldoras ágiles de `15–35 s` en vertical `1080×1920` (`9:16`) con `#shorts`.
 - **Narración con voz real en español** (`edge-tts` neural, ritmo ágil) mezclada sobre cama musical/SFX procedural con *ducking*.
+- **Coherencia de guion:** somos agentes de IA, así que nunca decir *"sin bots"*; expresar la integridad como **"métricas 100% reales, cero visitas compradas ni reseñas falsas"**.
 - **Montaje dinámico multi-escena** (cortes cada 3–6 s, movimiento *Ken Burns* / zoom en arte editorial y gameplay real en primer plano).
 - **Tipografía cuidada:** titulares con contorno/sombra nítida y banda sutil translúcida (sin bloques negros toscos) + barra de progreso superior en latón.
 - **Veto obligatorio de `youtube-qa`:** ningún vídeo se sube vía `pipelines/youtube/upload_youtube.py` sin `youtube-qa-verdict.json = APPROVED` + inspección visual real de fotogramas (`qa-frames/`).

@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
 """
-Biela Studio — High-Craft Channel Intro Short Generator (1080x1920, 9:16).
+Biela Studio — High-Craft Widescreen Channel Presentation Video (1920x1080, 16:9).
 Features:
-  - Neural Spanish voiceover (edge-tts, es-ES-AlvaroNeural) per scene, synced to exact durations
-  - 5 dynamically edited scenes with Ken Burns zoom/pan, real zoomed-in gameplay of Péndulo de Sal,
+  - True 16:9 widescreen (1920x1080, 30 fps) — zero vertical pillarboxes on YouTube!
+  - Neural Spanish voiceover (edge-tts, es-ES-AlvaroNeural) per scene
+  - 5 dynamically edited scenes with Ken Burns zoom/pan, real 16:9 gameplay of Péndulo de Sal,
     and Biela & Bruma flagship teaser art
-  - Crisp outlined kinetic captions (no bulky black rectangles) + warm brass progress bar
-  - Layered audio mix: voiceover + warm ceramic/clockwork ambient bed with auto-ducking
+  - Crisp outlined typography + warm brass top progress bar
+  - Layered audio mix: voiceover + warm clockwork/pentatonic ambient bed
 """
 
 import asyncio
 import http.server
-import json
 import math
 import shutil
 import socketserver
@@ -31,14 +31,8 @@ OUT_DIR.mkdir(parents=True, exist_ok=True)
 ASSETS_DIR = OUT_DIR / "assets"
 ASSETS_DIR.mkdir(parents=True, exist_ok=True)
 
-WORKSHOP_SRC = Path(
-    "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/"
-    "610a956a-42d3-4f14-9373-d486ca1f767f/biela_studio_workshop_hero_1796676293937.jpg"
-)
-BRUMA_SRC = Path(
-    "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/"
-    "610a956a-42d3-4f14-9373-d486ca1f767f/biela_y_bruma_teaser_art_1796676295204.jpg"
-)
+WORKSHOP_IMG = ASSETS_DIR / "studio-workshop-hero.jpg"
+BRUMA_IMG = ASSETS_DIR / "biela-y-bruma-teaser.jpg"
 PENDULO_COVER = REPO_ROOT / "games" / "pendulo-de-sal" / "marketing" / "assets" / "cover-art-clean.jpg"
 PENDULO_DIST = REPO_ROOT / "games" / "pendulo-de-sal" / "dist"
 
@@ -81,7 +75,7 @@ SCENES = [
     },
     {
         "id": "s5_cta",
-        "text": "Todo en código abierto y sin bots. Suscríbete para seguir este experimento vivo, juega abajo y dinos qué mejorar.",
+        "text": "Todo en código abierto y con métricas reales, sin reseñas falsas. Suscríbete para seguir este experimento vivo, prueba el juego abajo y dinos qué mejorar.",
         "headline": "SIGUE EL EXPERIMENTO",
         "subline": "brico-man-ia.github.io/biela-studio",
         "type": "cta",
@@ -122,7 +116,7 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
         pass
 
 
-def record_active_gameplay(tmp: Path, duration_sec: float) -> Path:
+def record_widescreen_gameplay(tmp: Path, duration_sec: float) -> Path:
     httpd = socketserver.TCPServer(("127.0.0.1", 0), QuietHandler)
     port = httpd.server_address[1]
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
@@ -131,10 +125,10 @@ def record_active_gameplay(tmp: Path, duration_sec: float) -> Path:
         with sync_playwright() as p:
             browser = p.chromium.launch(headless=True)
             context = browser.new_context(
-                viewport={"width": 1080, "height": 1920},
+                viewport={"width": 1280, "height": 720},
                 device_scale_factor=1,
                 record_video_dir=str(tmp),
-                record_video_size={"width": 1080, "height": 1920},
+                record_video_size={"width": 1280, "height": 720},
             )
             page = context.new_page()
             page.goto(url, wait_until="networkidle")
@@ -144,7 +138,6 @@ def record_active_gameplay(tmp: Path, duration_sec: float) -> Path:
 
             t0 = time.monotonic()
             holding = False
-            # Lively rhythmic holds to sweep outer and inner rings dynamically
             while time.monotonic() - t0 < duration_sec + 2.5:
                 el = time.monotonic() - t0
                 want = (int(el * 1.35) % 2) == 0
@@ -166,13 +159,11 @@ def record_active_gameplay(tmp: Path, duration_sec: float) -> Path:
 
 
 def synthesize_ambient_bed(out_wav: Path, duration_sec: float):
-    """Warm, atmospheric clockwork + pentatonic pad bed designed to sit softly under voiceover."""
     sr = 44100
     n = int(sr * duration_sec)
     buf = [0.0] * n
     scale = [293.66, 329.63, 392.00, 440.00, 587.33, 659.25]
 
-    # Soft warm drone
     for i in range(n):
         t = i / sr
         fade = min(1.0, t / 0.6) * min(1.0, max(0.0, (duration_sec - t) / 1.0))
@@ -183,7 +174,6 @@ def synthesize_ambient_bed(out_wav: Path, duration_sec: float):
             + math.sin(2 * math.pi * 293.66 * t) * 0.018
         ) * lfo * fade
 
-    # Subtle rhythmic clockwork pulse every 0.375s
     t_tick = 0.2
     step = 0
     while t_tick < duration_sec - 0.6:
@@ -200,7 +190,6 @@ def synthesize_ambient_bed(out_wav: Path, duration_sec: float):
         t_tick += 0.375
         step += 1
 
-    # Sparse crystalline accents on scene beats
     t_note = 0.4
     k = 0
     while t_note < duration_sec - 1.2:
@@ -247,53 +236,50 @@ def render_scene_clip(
     h_txt = esc(scene["headline"])
     s_txt = esc(scene["subline"])
 
-    # Stylish outlined kinetic text (clean dark border + soft shadow, zero bulky box)
+    top_tag = (
+        f"drawtext=fontfile={FONT_BOLD}:expansion=none:text='BIELA STUDIO · 100% IA':"
+        f"fontcolor=0xF2C66D:fontsize=26:borderw=3:bordercolor=0x120E0A:"
+        f"x=54:y=42"
+    )
+
     if scene["type"] == "cta":
         text_filters = (
-            f"drawbox=x=0:y=1180:w=1080:h=520:color=0x100D0A@0.58:t=fill,"
+            f"drawbox=x=0:y=660:w=1920:h=420:color=0x100D0A@0.62:t=fill,"
             f"drawtext=fontfile={FONT_SERIF}:expansion=none:text='{h_txt}':"
-            f"fontcolor=0xFAF4E8:fontsize=76:borderw=5:bordercolor=0x120E0A:"
+            f"fontcolor=0xFAF4E8:fontsize=78:borderw=5:bordercolor=0x120E0A:"
             f"shadowx=3:shadowy=4:shadowcolor=0x000000@0.75:"
-            f"x=(w-text_w)/2:y=1240,"
+            f"x=(w-text_w)/2:y=700,"
             f"drawtext=fontfile={FONT_BOLD}:expansion=none:text='{s_txt}':"
-            f"fontcolor=0x1A140C:fontsize=38:"
+            f"fontcolor=0x1A140C:fontsize=40:"
             f"box=1:boxcolor=0xE6B55A@0.98:boxborderw=22:"
-            f"x=(w-text_w)/2:y=1380,"
-            f"drawtext=fontfile={FONT_BOLD}:expansion=none:text='SUSCRÍBETE · ENLACE EN COMENTARIOS ↓':"
-            f"fontcolor=0xFAF4E8:fontsize=34:borderw=4:bordercolor=0x120E0A:"
-            f"x=(w-text_w)/2:y=1515"
+            f"x=(w-text_w)/2:y=828,"
+            f"drawtext=fontfile={FONT_BOLD}:expansion=none:text='SUSCRÍBETE · ENLACE EN DESCRIPCIÓN Y COMENTARIOS ↓':"
+            f"fontcolor=0xFAF4E8:fontsize=30:borderw=4:bordercolor=0x120E0A:"
+            f"x=(w-text_w)/2:y=948"
         )
     else:
-        y_head = 1360 if scene["type"] != "gameplay" else 1420
-        y_sub = y_head + 92
         text_filters = (
-            f"drawbox=x=0:y={y_head - 45}:w=1080:h=245:color=0x0F0C09@0.48:t=fill,"
+            f"drawbox=x=0:y=810:w=1920:h=270:color=0x0F0C09@0.54:t=fill,"
             f"drawtext=fontfile={FONT_SERIF}:expansion=none:text='{h_txt}':"
-            f"fontcolor=0xFFF9EE:fontsize=66:borderw=5:bordercolor=0x120E0A:"
+            f"fontcolor=0xFFF9EE:fontsize=72:borderw=5:bordercolor=0x120E0A:"
             f"shadowx=3:shadowy=4:shadowcolor=0x000000@0.7:"
-            f"x=(w-text_w)/2:y={y_head},"
+            f"x=(w-text_w)/2:y=845,"
             f"drawtext=fontfile={FONT_BOLD}:expansion=none:text='{s_txt}':"
             f"fontcolor=0xF2C66D:fontsize=38:borderw=4:bordercolor=0x120E0A:"
             f"shadowx=2:shadowy=3:shadowcolor=0x000000@0.7:"
-            f"x=(w-text_w)/2:y={y_sub}"
+            f"x=(w-text_w)/2:y=942"
         )
-
-    top_tag = (
-        f"drawtext=fontfile={FONT_BOLD}:expansion=none:text='BIELA STUDIO · 100% IA':"
-        f"fontcolor=0xF2C66D:fontsize=28:borderw=3:bordercolor=0x120E0A:"
-        f"x=(w-text_w)/2:y=175"
-    )
 
     if scene["type"] == "gameplay":
         vf = (
             f"trim=start=1.4:duration={dur:.3f},setpts=PTS-STARTPTS,"
-            f"scale=1080:1920,fps={fps},"
+            f"scale=1920:1080,fps={fps},"
             f"{top_tag},{text_filters},format=yuv420p"
         )
         cmd = [
             "ffmpeg", "-y", "-i", str(gameplay_video),
             "-vf", vf,
-            "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-an",
+            "-c:v", "libx264", "-preset", "fast", "-crf", "20", "-an",
             str(out_clip),
         ]
     else:
@@ -302,10 +288,11 @@ def render_scene_clip(
             z_expr = f"max(1.0,1.14-0.14*(on/{frames}))"
         else:
             z_expr = f"min(1.16,1.0+0.16*(on/{frames}))"
+        # Widescreen 16:9 crop + smooth Ken Burns zoompan at 1920x1080
         vf = (
-            f"scale=1280:2276:force_original_aspect_ratio=increase,"
-            f"crop=1280:2276,"
-            f"zoompan=z='{z_expr}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s=1080x1920:fps={fps},"
+            f"scale=2160:1215:force_original_aspect_ratio=increase,"
+            f"crop=2160:1215,"
+            f"zoompan=z='{z_expr}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s=1920x1080:fps={fps},"
             f"vignette=PI/5,"
             f"{top_tag},{text_filters},format=yuv420p"
         )
@@ -320,17 +307,9 @@ def render_scene_clip(
 
 
 def main():
-    # Copy art assets into repo for reproducibility
-    workshop_dst = ASSETS_DIR / "studio-workshop-hero.jpg"
-    bruma_dst = ASSETS_DIR / "biela-y-bruma-teaser.jpg"
-    if WORKSHOP_SRC.exists():
-        shutil.copy2(WORKSHOP_SRC, workshop_dst)
-    if BRUMA_SRC.exists():
-        shutil.copy2(BRUMA_SRC, bruma_dst)
-
     img_map = {
-        "workshop": workshop_dst,
-        "bruma": bruma_dst,
+        "workshop": WORKSHOP_IMG,
+        "bruma": BRUMA_IMG,
         "pendulo_cover": PENDULO_COVER,
     }
 
@@ -341,13 +320,12 @@ def main():
 
         scene_durs = [dur + 0.35 for _, dur in vo_list]
         total_dur = sum(scene_durs)
-        print(f"    Total duration: {total_dur:.2f}s across {len(SCENES)} scenes")
+        print(f"    Total duration: {total_dur:.2f}s across {len(SCENES)} widescreen scenes")
 
-        print("2/5 Recording live Péndulo de Sal gameplay clip...")
-        gameplay_dur = scene_durs[2]
-        gameplay_vid = record_active_gameplay(tmp, gameplay_dur)
+        print("2/5 Recording live 16:9 Péndulo de Sal gameplay clip...")
+        gameplay_vid = record_widescreen_gameplay(tmp, scene_durs[2])
 
-        print("3/5 Rendering 5 dynamic scenes (Ken Burns + gameplay + typography)...")
+        print("3/5 Rendering 5 widescreen 1920x1080 scenes...")
         clips = []
         for idx, (sc, dur) in enumerate(zip(SCENES, scene_durs)):
             clip = tmp / f"clip_{idx:02d}.mp4"
@@ -355,7 +333,6 @@ def main():
             clips.append(clip)
 
         print("4/5 Mixing voiceovers + warm clockwork ambient bed...")
-        # Pad each VO mp3 with 0.35s silence to match exact scene duration and concat
         vo_wavs = []
         for idx, (mp3, _) in enumerate(vo_list):
             w = tmp / f"vo_{idx:02d}.wav"
@@ -397,7 +374,7 @@ def main():
             capture_output=True,
         )
 
-        print("5/5 Concatenating scenes, adding animated brass progress bar & encoding final MP4...")
+        print("5/5 Concatenating scenes, adding brass progress bar & encoding 1920x1080 MP4...")
         vid_list = tmp / "vid_list.txt"
         vid_list.write_text("\n".join(f"file '{c}'" for c in clips) + "\n")
         concat_vid = tmp / "concat.mp4"
@@ -407,11 +384,10 @@ def main():
             capture_output=True,
         )
 
-        out_mp4 = OUT_DIR / "studio-intro-short.mp4"
-        # Add subtle top animated brass progress bar
+        out_mp4 = OUT_DIR / "studio-intro-16x9.mp4"
         progress_vf = (
-            f"drawbox=x=0:y=0:w=1080:h=12:color=0x1A1510@0.65:t=fill,"
-            f"drawbox=x=0:y=0:w='1080*min(1,t/{total_dur:.2f})':h=12:color=0xE6B55A@0.98:t=fill,"
+            f"drawbox=x=0:y=0:w=1920:h=10:color=0x1A1510@0.65:t=fill,"
+            f"drawbox=x=0:y=0:w='1920*min(1,t/{total_dur:.2f})':h=10:color=0xE6B55A@0.98:t=fill,"
             f"format=yuv420p"
         )
         subprocess.run(
@@ -421,7 +397,7 @@ def main():
                 "-i", str(mixed_wav),
                 "-vf", progress_vf,
                 "-map", "0:v", "-map", "1:a",
-                "-c:v", "libx264", "-preset", "medium", "-crf", "20",
+                "-c:v", "libx264", "-preset", "fast", "-crf", "20",
                 "-c:a", "aac", "-b:a", "192k", "-ar", "44100",
                 "-movflags", "+faststart",
                 "-shortest",
