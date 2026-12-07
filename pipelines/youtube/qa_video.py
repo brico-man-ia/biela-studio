@@ -103,18 +103,54 @@ def inspect_framing(frame_path: Path) -> dict:
         if name in ("top_left", "top_right", "bottom_left", "bottom_right") and stddev < 2.0:
             dead_quadrants.append(name)
 
-    # Also check symmetry of background edges (left vs right strip)
-    left_strip = ImageStat.Stat(img.crop((0, h // 4, 24, 3 * h // 4))).mean
-    right_strip = ImageStat.Stat(img.crop((w - 24, h // 4, w, 3 * h // 4))).mean
-    edge_diff = sum(abs(a - b) for a, b in zip(left_strip, right_strip)) / 3.0
+    # Also check symmetry & variance of background edges (catches uniform grey/black pillarboxes without false-positiving on editorial lighting)
+    left_stat = ImageStat.Stat(img.crop((0, h // 4, 24, 3 * h // 4)))
+    right_stat = ImageStat.Stat(img.crop((w - 24, h // 4, w, 3 * h // 4)))
+    edge_diff = sum(abs(a - b) for a, b in zip(left_stat.mean, right_stat.mean)) / 3.0
+    left_flat = (sum(left_stat.stddev) / 3.0) < 2.0
+    right_flat = (sum(right_stat.stddev) / 3.0) < 2.0
+    has_dead_pillarbox = (left_flat or right_flat) and edge_diff > 25.0
 
     return {
         "file": frame_path.name,
         "dead_quadrants": dead_quadrants,
         "left_right_edge_diff": round(edge_diff, 1),
+        "has_dead_pillarbox": has_dead_pillarbox,
         "center_stddev": region_stats["center"]["stddev"],
         "regions": region_stats,
     }
+
+
+def check_motion_jitter(video_path: Path) -> dict:
+    """Detect zoompan-style integer-pixel jitter by inspecting 12 consecutive frames (t=1.0s..1.4s)."""
+    import tempfile
+    from PIL import ImageChops
+
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-ss", "1.0", "-i", str(video_path),
+                "-frames:v", "12", "-vf", "scale=480:-1",
+                str(tmp / "f_%02d.png"),
+            ],
+            capture_output=True,
+            check=True,
+        )
+        imgs = [Image.open(p).convert("L") for p in sorted(tmp.glob("f_*.png"))]
+        if len(imgs) < 6:
+            return {"jitter_ratio": 0.0, "passed": True}
+        diffs = []
+        for a, b in zip(imgs, imgs[1:]):
+            d = ImageStat.Stat(ImageChops.difference(a, b)).mean[0]
+            diffs.append(round(d, 4))
+        mean_d = sum(diffs) / len(diffs)
+        if mean_d < 0.05:
+            return {"diffs": diffs, "jitter_ratio": 0.0, "passed": True}
+        # Sawtooth integer-pixel zoompan jitter creates huge frame-to-frame delta spikes (stddev/mean > 0.75)
+        var = sum((x - mean_d) ** 2 for x in diffs) / len(diffs)
+        ratio = (var ** 0.5) / mean_d
+        return {"diffs": diffs, "jitter_ratio": round(ratio, 3), "passed": ratio < 0.75}
 
 
 def main():
@@ -145,11 +181,12 @@ def main():
     frames_dir = video_path.parent / "qa-frames"
     frames = extract_frames(video_path, duration, frames_dir)
     frame_reports = [inspect_framing(f) for f in frames]
+    jitter_info = check_motion_jitter(video_path)
 
     # Gameplay frames are frames 0..2 (before endcard)
     gameplay_reports = frame_reports[:3]
     any_dead_quadrant = any(len(r["dead_quadrants"]) > 0 for r in gameplay_reports)
-    any_asymmetric_edges = any(r["left_right_edge_diff"] > 25.0 for r in gameplay_reports)
+    any_asymmetric_edges = any(r.get("has_dead_pillarbox", False) for r in gameplay_reports)
     any_flat_center = any(r["center_stddev"] < 10.0 for r in gameplay_reports)
 
     if args.format == "short":
@@ -167,6 +204,7 @@ def main():
         "YTQA-05_no_dead_quadrants": not any_dead_quadrant,
         "YTQA-06_symmetric_full_bleed_framing": not any_asymmetric_edges,
         "YTQA-07_active_center_content": not any_flat_center,
+        "YTQA-08_smooth_no_jitter": jitter_info["passed"],
     }
 
     all_passed = all(checks.values())

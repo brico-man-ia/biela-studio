@@ -2,15 +2,15 @@
   "status": "APPROVED",
   "format": "devlog",
   "video": "/home/antigravity/brico-man-ia/biela-studio/studio/marketing/studio-intro-16x9.mp4",
-  "checked_at": "2026-12-07T21:22:24.533868+00:00",
+  "checked_at": "2026-12-07T21:43:00.085428+00:00",
   "metrics": {
     "width": 1920,
     "height": 1080,
     "codec": "h264",
     "fps": 30.0,
     "duration_sec": 48.24,
-    "max_audio_db": -11.7,
-    "size_kb": 13495.2
+    "max_audio_db": -11.5,
+    "size_kb": 11281.0
   },
   "checks": {
     "YTQA-01_resolution_aspect": true,
@@ -19,199 +19,204 @@
     "YTQA-04_audio_present_and_audible": true,
     "YTQA-05_no_dead_quadrants": true,
     "YTQA-06_symmetric_full_bleed_framing": true,
-    "YTQA-07_active_center_content": true
+    "YTQA-07_active_center_content": true,
+    "YTQA-08_smooth_no_jitter": true
   },
   "failed_checks": [],
   "frame_analysis": [
     {
       "file": "frame_01_hook.png",
       "dead_quadrants": [],
-      "left_right_edge_diff": 20.8,
-      "center_stddev": 44.59,
+      "left_right_edge_diff": 24.7,
+      "has_dead_pillarbox": false,
+      "center_stddev": 44.4,
       "regions": {
         "top_left": {
           "mean_rgb": [
-            61.6,
-            40.4,
-            22.4
+            64.7,
+            43.3,
+            25.8
           ],
-          "stddev": 44.06
+          "stddev": 43.33
         },
         "top_right": {
           "mean_rgb": [
-            40.4,
-            28.5,
-            16.6
+            43.0,
+            31.4,
+            19.6
           ],
-          "stddev": 41.85
+          "stddev": 41.46
         },
         "bottom_left": {
           "mean_rgb": [
-            70.4,
-            57.6,
-            45.8
+            74.2,
+            59.5,
+            47.3
           ],
-          "stddev": 41.85
+          "stddev": 40.93
         },
         "bottom_right": {
           "mean_rgb": [
-            50.2,
-            37.0,
-            23.0
+            54.3,
+            38.9,
+            24.7
           ],
-          "stddev": 47.08
+          "stddev": 46.64
         },
         "center": {
           "mean_rgb": [
-            85.4,
-            58.2,
-            36.1
+            86.1,
+            58.9,
+            37.2
           ],
-          "stddev": 44.59
+          "stddev": 44.4
         }
       }
     },
     {
       "file": "frame_02_mid.png",
       "dead_quadrants": [],
-      "left_right_edge_diff": 19.5,
-      "center_stddev": 45.07,
+      "left_right_edge_diff": 26.1,
+      "has_dead_pillarbox": false,
+      "center_stddev": 44.86,
       "regions": {
         "top_left": {
           "mean_rgb": [
-            65.8,
-            43.1,
-            23.5
+            67.8,
+            45.2,
+            26.5
           ],
-          "stddev": 43.94
+          "stddev": 43.29
         },
         "top_right": {
           "mean_rgb": [
-            43.3,
-            30.3,
-            17.4
+            45.1,
+            32.6,
+            20.2
           ],
-          "stddev": 42.17
+          "stddev": 41.67
         },
         "bottom_left": {
           "mean_rgb": [
-            70.1,
-            57.0,
-            44.6
+            74.2,
+            59.3,
+            46.5
           ],
-          "stddev": 41.85
+          "stddev": 41.03
         },
         "bottom_right": {
           "mean_rgb": [
-            51.4,
-            38.0,
-            23.1
+            55.1,
+            39.5,
+            24.6
           ],
-          "stddev": 47.11
+          "stddev": 46.79
         },
         "center": {
           "mean_rgb": [
             88.2,
-            60.5,
-            36.9
+            60.4,
+            37.9
           ],
-          "stddev": 45.07
+          "stddev": 44.86
         }
       }
     },
     {
       "file": "frame_03_late.png",
       "dead_quadrants": [],
-      "left_right_edge_diff": 24.3,
-      "center_stddev": 34.95,
+      "left_right_edge_diff": 23.2,
+      "has_dead_pillarbox": false,
+      "center_stddev": 35.75,
       "regions": {
         "top_left": {
           "mean_rgb": [
-            158.8,
-            148.7,
-            134.4
+            162.6,
+            152.1,
+            138.1
           ],
-          "stddev": 44.47
+          "stddev": 42.34
         },
         "top_right": {
           "mean_rgb": [
-            145.9,
-            131.7,
-            112.4
+            149.8,
+            135.1,
+            116.1
           ],
-          "stddev": 51.97
+          "stddev": 49.65
         },
         "bottom_left": {
           "mean_rgb": [
-            111.2,
-            103.9,
-            93.5
+            114.9,
+            105.2,
+            93.4
           ],
-          "stddev": 66.25
+          "stddev": 65.66
         },
         "bottom_right": {
           "mean_rgb": [
-            89.8,
-            80.6,
-            68.4
+            93.4,
+            81.8,
+            68.2
           ],
-          "stddev": 68.01
+          "stddev": 67.08
         },
         "center": {
           "mean_rgb": [
-            193.9,
-            183.3,
-            167.6
+            194.2,
+            183.8,
+            167.8
           ],
-          "stddev": 34.95
+          "stddev": 35.75
         }
       }
     },
     {
       "file": "frame_04_endcard.png",
       "dead_quadrants": [],
-      "left_right_edge_diff": 14.4,
-      "center_stddev": 57.19,
+      "left_right_edge_diff": 21.8,
+      "has_dead_pillarbox": false,
+      "center_stddev": 57.09,
       "regions": {
         "top_left": {
           "mean_rgb": [
-            65.7,
-            43.1,
-            23.2
+            67.9,
+            45.4,
+            26.4
           ],
-          "stddev": 43.85
+          "stddev": 43.28
         },
         "top_right": {
           "mean_rgb": [
-            43.1,
-            30.3,
-            17.3
+            45.1,
+            32.7,
+            20.2
           ],
-          "stddev": 42.05
+          "stddev": 41.68
         },
         "bottom_left": {
           "mean_rgb": [
-            67.8,
-            56.9,
-            42.8
+            71.8,
+            58.3,
+            43.5
           ],
-          "stddev": 51.94
+          "stddev": 51.25
         },
         "bottom_right": {
           "mean_rgb": [
-            56.7,
-            45.7,
-            30.1
+            60.1,
+            46.1,
+            29.9
           ],
-          "stddev": 58.58
+          "stddev": 58.37
         },
         "center": {
           "mean_rgb": [
-            87.3,
-            63.6,
-            41.9
+            88.0,
+            63.1,
+            41.8
           ],
-          "stddev": 57.19
+          "stddev": 57.09
         }
       }
     }

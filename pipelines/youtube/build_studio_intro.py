@@ -282,28 +282,53 @@ def render_scene_clip(
             "-c:v", "libx264", "-preset", "fast", "-crf", "20", "-an",
             str(out_clip),
         ]
+        subprocess.run(cmd, check=True, capture_output=True)
     else:
+        from PIL import Image, ImageOps
+
         img_path = img_map[scene["img"]]
-        if scene["type"] == "image_zoom_out":
-            z_expr = f"max(1.0,1.14-0.14*(on/{frames}))"
-        else:
-            z_expr = f"min(1.16,1.0+0.16*(on/{frames}))"
-        # Widescreen 16:9 crop + smooth Ken Burns zoompan at 1920x1080
-        vf = (
-            f"scale=2160:1215:force_original_aspect_ratio=increase,"
-            f"crop=2160:1215,"
-            f"zoompan=z='{z_expr}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s=1920x1080:fps={fps},"
-            f"vignette=PI/5,"
-            f"{top_tag},{text_filters},format=yuv420p"
+        # Prepare crisp 16:9 base at 2400x1350 for sub-pixel floating-point Ken Burns (ZERO integer-pixel jitter!)
+        src = ImageOps.fit(
+            Image.open(img_path).convert("RGB"),
+            (2400, 1350),
+            method=Image.Resampling.LANCZOS,
         )
+        sw, sh = src.size
+        ow, oh = 1920, 1080
+        base_scale = sw / ow  # 1.25
+
+        vf = f"vignette=PI/5,{top_tag},{text_filters},format=yuv420p"
         cmd = [
-            "ffmpeg", "-y", "-i", str(img_path),
+            "ffmpeg", "-y", "-loglevel", "error",
+            "-f", "rawvideo", "-pix_fmt", "rgb24",
+            "-s", f"{ow}x{oh}", "-r", str(fps),
+            "-i", "pipe:0",
             "-vf", vf,
-            "-frames:v", str(frames),
             "-c:v", "libx264", "-preset", "fast", "-crf", "20", "-an",
             str(out_clip),
         ]
-    subprocess.run(cmd, check=True, capture_output=True)
+        proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+        for i in range(frames):
+            t = i / max(1, frames - 1)
+            # Smooth ease-in-out zoom curve
+            if scene["type"] == "image_zoom_out":
+                zoom = 1.12 - 0.12 * t
+            else:
+                zoom = 1.00 + 0.12 * t
+            inv = base_scale / zoom
+            ox = (sw - ow * inv) * 0.5
+            oy = (sh - oh * inv) * 0.5
+            frame = src.transform(
+                (ow, oh),
+                Image.Transform.AFFINE,
+                (inv, 0.0, ox, 0.0, inv, oy),
+                resample=Image.Resampling.BILINEAR,
+            )
+            proc.stdin.write(frame.tobytes())
+        proc.stdin.close()
+        proc.wait()
+        if proc.returncode != 0:
+            raise RuntimeError(f"ffmpeg exited with code {proc.returncode}")
 
 
 def main():
