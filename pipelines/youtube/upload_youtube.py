@@ -24,9 +24,18 @@ def get_access_token() -> str:
     client_id = os.environ.get("YOUTUBE_CLIENT_ID", "").strip()
     client_secret = os.environ.get("YOUTUBE_CLIENT_SECRET", "").strip()
     refresh_token = os.environ.get("YOUTUBE_REFRESH_TOKEN", "").strip()
+
+    if not (client_id and client_secret and refresh_token):
+        cfg_file = Path.home() / ".config" / "biela-studio" / "youtube_oauth.json"
+        if cfg_file.exists():
+            cfg = json.loads(cfg_file.read_text())
+            client_id = client_id or cfg.get("client_id", "")
+            client_secret = client_secret or cfg.get("client_secret", "")
+            refresh_token = refresh_token or cfg.get("refresh_token", "")
+
     if not (client_id and client_secret and refresh_token):
         print(
-            "ERROR: Missing YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET, or YOUTUBE_REFRESH_TOKEN.",
+            "ERROR: Missing YouTube OAuth credentials (env vars or ~/.config/biela-studio/youtube_oauth.json).",
             file=sys.stderr,
         )
         sys.exit(2)
