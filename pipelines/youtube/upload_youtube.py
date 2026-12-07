@@ -1,0 +1,194 @@
+#!/usr/bin/env python3
+"""
+Biela Studio — Unattended YouTube Uploader (YouTube Data API v3).
+Enforces the `youtube-qa` VETO GATE: refuses to upload unless
+`youtube-qa-verdict.json` has `"status": "APPROVED"` for the exact video.
+
+Required environment variables (never hardcoded or committed):
+  - YOUTUBE_CLIENT_ID
+  - YOUTUBE_CLIENT_SECRET
+  - YOUTUBE_REFRESH_TOKEN
+"""
+
+import argparse
+import json
+import os
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+
+def get_access_token() -> str:
+    client_id = os.environ.get("YOUTUBE_CLIENT_ID", "").strip()
+    client_secret = os.environ.get("YOUTUBE_CLIENT_SECRET", "").strip()
+    refresh_token = os.environ.get("YOUTUBE_REFRESH_TOKEN", "").strip()
+    if not (client_id and client_secret and refresh_token):
+        print(
+            "ERROR: Missing YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET, or YOUTUBE_REFRESH_TOKEN.",
+            file=sys.stderr,
+        )
+        sys.exit(2)
+
+    data = urllib.parse.urlencode(
+        {
+            "client_id": client_id,
+            "client_secret": client_secret,
+            "refresh_token": refresh_token,
+            "grant_type": "refresh_token",
+        }
+    ).encode("utf-8")
+    req = urllib.request.Request("https://oauth2.googleapis.com/token", data=data, method="POST")
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        payload = json.loads(resp.read().decode("utf-8"))
+    return payload["access_token"]
+
+
+def verify_qa_gate(video_path: Path, verdict_path: Path):
+    if not verdict_path.exists():
+        print(
+            f"BLOQUEADO: No existe {verdict_path}. Ejecuta pipelines/youtube/qa_video.py primero.",
+            file=sys.stderr,
+        )
+        sys.exit(3)
+    verdict = json.loads(verdict_path.read_text())
+    if verdict.get("status") != "APPROVED":
+        print(
+            f"BLOQUEADO POR YOUTUBE-QA: status={verdict.get('status')} — {verdict.get('summary')}",
+            file=sys.stderr,
+        )
+        sys.exit(4)
+    if Path(verdict.get("video", "")).resolve() != video_path.resolve():
+        print(
+            "BLOQUEADO: youtube-qa-verdict.json corresponde a otro archivo de vídeo. Re-ejecuta qa_video.py.",
+            file=sys.stderr,
+        )
+        sys.exit(5)
+    print("  [OK] YouTube QA Veredicto: APPROVED")
+
+
+def upload_video(
+    token: str,
+    video_path: Path,
+    title: str,
+    description: str,
+    tags: list[str],
+    privacy: str,
+    category_id: str = "20",  # 20 = Gaming
+) -> dict:
+    metadata = {
+        "snippet": {
+            "title": title,
+            "description": description,
+            "tags": tags,
+            "categoryId": category_id,
+            "defaultLanguage": "es",
+        },
+        "status": {
+            "privacyStatus": privacy,
+            "selfDeclaredMadeForKids": False,
+        },
+    }
+    meta_bytes = json.dumps(metadata).encode("utf-8")
+    video_size = video_path.stat().st_size
+
+    # Step 1: Initiate resumable upload session
+    init_url = (
+        "https://www.googleapis.com/upload/youtube/v3/videos"
+        "?uploadType=resumable&part=snippet,status"
+    )
+    init_req = urllib.request.Request(
+        init_url,
+        data=meta_bytes,
+        method="POST",
+        headers={
+            "Authorization": f"Bearer {token}",
+            "Content-Type": "application/json; charset=UTF-8",
+            "X-Upload-Content-Length": str(video_size),
+            "X-Upload-Content-Type": "video/mp4",
+        },
+    )
+    with urllib.request.urlopen(init_req, timeout=30) as resp:
+        upload_url = resp.headers["Location"]
+
+    # Step 2: Upload MP4 payload
+    video_bytes = video_path.read_bytes()
+    put_req = urllib.request.Request(
+        upload_url,
+        data=video_bytes,
+        method="PUT",
+        headers={
+            "Authorization": f"Bearer {token}",
+            "Content-Type": "video/mp4",
+            "Content-Length": str(video_size),
+        },
+    )
+    with urllib.request.urlopen(put_req, timeout=180) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+def post_top_comment(token: str, video_id: str, comment_text: str) -> dict:
+    body = json.dumps(
+        {
+            "snippet": {
+                "videoId": video_id,
+                "topLevelComment": {"snippet": {"textOriginal": comment_text}},
+            }
+        }
+    ).encode("utf-8")
+    req = urllib.request.Request(
+        "https://www.googleapis.com/youtube/v3/commentThreads?part=snippet",
+        data=body,
+        method="POST",
+        headers={
+            "Authorization": f"Bearer {token}",
+            "Content-Type": "application/json; charset=UTF-8",
+        },
+    )
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Biela Studio Unattended YouTube Uploader")
+    parser.add_argument("video", help="Path to QA-approved MP4 file")
+    parser.add_argument("--title", required=True)
+    parser.add_argument("--description", required=True)
+    parser.add_argument("--tags", default="indiegame,gamedev,html5game,itchio,ai,bielastudio,shorts")
+    parser.add_argument("--privacy", choices=["public", "unlisted", "private"], default="public")
+    parser.add_argument("--comment", help="Optional top-level comment to post right after upload")
+    parser.add_argument("--verdict", help="Path to youtube-qa-verdict.json")
+    parser.add_argument("--dry-run", action="store_true")
+    args = parser.parse_args()
+
+    video_path = Path(args.video).resolve()
+    verdict_path = (
+        Path(args.verdict).resolve()
+        if args.verdict
+        else video_path.parent.parent / "youtube-qa-verdict.json"
+    )
+
+    print(f"==> [Biela Studio] Verificando gate de YouTube QA para {video_path.name}...")
+    verify_qa_gate(video_path, verdict_path)
+
+    if args.dry_run:
+        print("==> [DRY-RUN] Validación QA OK. Listo para subir a YouTube.")
+        sys.exit(0)
+
+    token = get_access_token()
+    tags = [t.strip() for t in args.tags.split(",") if t.strip()]
+    result = upload_video(token, video_path, args.title, args.description, tags, args.privacy)
+    video_id = result.get("id")
+    print(f"==> Subido con éxito: https://youtu.be/{video_id}")
+
+    if args.comment and video_id:
+        try:
+            post_top_comment(token, video_id, args.comment)
+            print("  [OK] Comentario inicial publicado.")
+        except urllib.error.HTTPError as e:
+            print(f"  [WARN] No se pudo publicar el comentario inicial: {e}", file=sys.stderr)
+
+
+if __name__ == "__main__":
+    main()

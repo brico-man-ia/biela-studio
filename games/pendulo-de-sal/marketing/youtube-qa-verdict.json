@@ -1,0 +1,220 @@
+{
+  "status": "APPROVED",
+  "format": "short",
+  "video": "/home/antigravity/brico-man-ia/biela-studio/games/pendulo-de-sal/marketing/assets/short-01-launch.mp4",
+  "checked_at": "2026-12-07T20:09:18.516255+00:00",
+  "metrics": {
+    "width": 1080,
+    "height": 1920,
+    "codec": "h264",
+    "fps": 30.0,
+    "duration_sec": 20.6,
+    "max_audio_db": -11.3,
+    "size_kb": 2089.9
+  },
+  "checks": {
+    "YTQA-01_resolution_aspect": true,
+    "YTQA-02_codec_and_fps": true,
+    "YTQA-03_duration_bounds": true,
+    "YTQA-04_audio_present_and_audible": true,
+    "YTQA-05_no_dead_quadrants": true,
+    "YTQA-06_symmetric_full_bleed_framing": true,
+    "YTQA-07_active_center_content": true
+  },
+  "failed_checks": [],
+  "frame_analysis": [
+    {
+      "file": "frame_01_hook.png",
+      "dead_quadrants": [],
+      "left_right_edge_diff": 0.1,
+      "center_stddev": 39.34,
+      "regions": {
+        "top_left": {
+          "mean_rgb": [
+            101.2,
+            99.6,
+            98.4
+          ],
+          "stddev": 98.28
+        },
+        "top_right": {
+          "mean_rgb": [
+            99.9,
+            98.0,
+            96.4
+          ],
+          "stddev": 96.29
+        },
+        "bottom_left": {
+          "mean_rgb": [
+            105.2,
+            102.4,
+            99.7
+          ],
+          "stddev": 100.76
+        },
+        "bottom_right": {
+          "mean_rgb": [
+            104.3,
+            101.4,
+            98.3
+          ],
+          "stddev": 99.41
+        },
+        "center": {
+          "mean_rgb": [
+            231.3,
+            223.7,
+            213.7
+          ],
+          "stddev": 39.34
+        }
+      }
+    },
+    {
+      "file": "frame_02_mid.png",
+      "dead_quadrants": [],
+      "left_right_edge_diff": 0.1,
+      "center_stddev": 39.28,
+      "regions": {
+        "top_left": {
+          "mean_rgb": [
+            100.9,
+            99.2,
+            97.9
+          ],
+          "stddev": 97.95
+        },
+        "top_right": {
+          "mean_rgb": [
+            100.0,
+            98.3,
+            96.8
+          ],
+          "stddev": 96.58
+        },
+        "bottom_left": {
+          "mean_rgb": [
+            104.8,
+            102.1,
+            99.3
+          ],
+          "stddev": 100.45
+        },
+        "bottom_right": {
+          "mean_rgb": [
+            104.2,
+            101.5,
+            98.5
+          ],
+          "stddev": 99.33
+        },
+        "center": {
+          "mean_rgb": [
+            231.2,
+            223.6,
+            213.6
+          ],
+          "stddev": 39.28
+        }
+      }
+    },
+    {
+      "file": "frame_03_late.png",
+      "dead_quadrants": [],
+      "left_right_edge_diff": 0.1,
+      "center_stddev": 39.93,
+      "regions": {
+        "top_left": {
+          "mean_rgb": [
+            101.0,
+            99.3,
+            98.1
+          ],
+          "stddev": 97.98
+        },
+        "top_right": {
+          "mean_rgb": [
+            100.0,
+            98.3,
+            96.8
+          ],
+          "stddev": 96.63
+        },
+        "bottom_left": {
+          "mean_rgb": [
+            105.4,
+            102.4,
+            99.5
+          ],
+          "stddev": 100.35
+        },
+        "bottom_right": {
+          "mean_rgb": [
+            104.7,
+            101.8,
+            98.7
+          ],
+          "stddev": 99.53
+        },
+        "center": {
+          "mean_rgb": [
+            230.8,
+            223.2,
+            213.3
+          ],
+          "stddev": 39.93
+        }
+      }
+    },
+    {
+      "file": "frame_04_endcard.png",
+      "dead_quadrants": [],
+      "left_right_edge_diff": 18.6,
+      "center_stddev": 50.29,
+      "regions": {
+        "top_left": {
+          "mean_rgb": [
+            178.7,
+            166.4,
+            150.6
+          ],
+          "stddev": 40.78
+        },
+        "top_right": {
+          "mean_rgb": [
+            170.9,
+            154.5,
+            133.8
+          ],
+          "stddev": 42.85
+        },
+        "bottom_left": {
+          "mean_rgb": [
+            107.6,
+            94.9,
+            77.1
+          ],
+          "stddev": 51.47
+        },
+        "bottom_right": {
+          "mean_rgb": [
+            94.9,
+            81.5,
+            62.8
+          ],
+          "stddev": 54.73
+        },
+        "center": {
+          "mean_rgb": [
+            161.5,
+            149.1,
+            128.2
+          ],
+          "stddev": 50.29
+        }
+      }
+    }
+  ],
+  "summary": "All YouTube QA automated checks passed; keyframes extracted for visual verification."
+}

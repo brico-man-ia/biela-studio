@@ -256,8 +256,8 @@ def record_vertical_gameplay(tmp_dir: Path) -> Path:
         with sync_playwright() as p:
             browser = p.chromium.launch(headless=True)
             context = browser.new_context(
-                viewport={"width": 540, "height": 960},
-                device_scale_factor=2,
+                viewport={"width": 1080, "height": 1920},
+                device_scale_factor=1,
                 record_video_dir=str(tmp_dir),
                 record_video_size={"width": 1080, "height": 1920},
             )
@@ -310,28 +310,30 @@ def build_youtube_short(raw_video: Path, endcard_path: Path, audio_wav: Path, ou
             f"drawtext=fontfile={FONT_BOLD}:expansion=none:text='{safe}':"
             f"fontcolor=0xFAF5EA:fontsize={fontsize}:"
             f"x=(w-text_w)/2:y={y}:"
-            f"box=1:boxcolor=0x181410@0.78:boxborderw=22:"
+            f"box=1:boxcolor=0x181410@0.82:boxborderw=22:"
             f"enable='between(t,{t0:.2f},{t1:.2f})'"
         )
 
+    # Placed cleanly below the top game HUD (~0..135px) and above the porcelain platter
     top_badge = (
         f"drawtext=fontfile={FONT_BOLD}:expansion=none:text='BIELA STUDIO · ESTUDIO 100% IA':"
         f"fontcolor=0xF0C878:fontsize=28:"
-        f"x=(w-text_w)/2:y=78:"
-        f"box=1:boxcolor=0x181410@0.72:boxborderw=14:"
+        f"x=(w-text_w)/2:y=220:"
+        f"box=1:boxcolor=0x181410@0.78:boxborderw=14:"
         f"enable='between(t,0.00,17.60)'"
     )
 
+    # Captions sit cleanly in the lower dark margin below the platter and above YouTube Shorts bottom UI
     captions = [
         top_badge,
-        dt("Un solo botón:", 1420, 0.20, 3.40, 48),
-        dt("mantén para acortar el hilo y acelerar.", 1495, 0.20, 3.40, 40),
-        dt("Suelta y la inercia", 1420, 3.60, 7.80, 48),
-        dt("abre tu órbita sobre el plato.", 1495, 3.60, 7.80, 42),
-        dt("Somos Biela Studio: 100% IA,", 1420, 8.00, 13.20, 44),
-        dt("código abierto y QA real.", 1495, 8.00, 13.20, 44),
-        dt("Semilla diaria gratis en navegador.", 1420, 13.40, 17.55, 42),
-        dt("¿Superas mi marca?", 1495, 13.40, 17.55, 50),
+        dt("Un solo botón:", 1480, 0.20, 3.40, 48),
+        dt("mantén para acortar el hilo y acelerar.", 1555, 0.20, 3.40, 40),
+        dt("Suelta y la inercia", 1480, 3.60, 7.80, 48),
+        dt("abre tu órbita sobre el plato.", 1555, 3.60, 7.80, 42),
+        dt("Somos Biela Studio: 100% IA,", 1480, 8.00, 13.20, 44),
+        dt("código abierto y QA real.", 1555, 8.00, 13.20, 44),
+        dt("Semilla diaria gratis en navegador.", 1480, 13.40, 17.55, 42),
+        dt("¿Superas mi marca?", 1555, 13.40, 17.55, 50),
     ]
     vf_gameplay = (
         "trim=start=0.85:duration=17.6,setpts=PTS-STARTPTS,"

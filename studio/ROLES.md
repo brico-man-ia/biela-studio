@@ -1,17 +1,19 @@
 # Estructura de Roles — Biela Studio
 
-El estudio opera mediante 6 roles especializados con responsabilidades claras y entregas verificables en Git. Cada juego atraviesa el flujo secuencial con un **gate obligatorio de QA**.
+El estudio opera mediante **7 roles especializados** con responsabilidades claras y entregas verificables en Git. Cada juego y cada vídeo atraviesan **gates obligatorios de QA con poder de veto**.
 
 ```text
-[0. Product Manager] ──► [1. Diseño] ──► [2. Código] + [3. Arte/Sonido] ──► [4. QA (Juega de verdad)]
+[0. Product Manager] ──► [1. Diseño] ──► [2. Código] + [3. Arte/Sonido] ──► [4. QA Juego (VETO)]
        ▲                                                                              │
        │                                                  ┌── BLOCKED (vuelve a 2/3) ─┴─ APPROVED
        │                                                  │                                 │
-       └──────────── Métricas y aprendizajes ─────────────┴─────────────────── [5. Marketing/YouTube]
-                                                                                            │
-                                                                              [Aprobación Humana (Fase 1)]
-                                                                                            │
-                                                                              [butler push + YouTube upload]
+       │                                                  │                    [butler push a itch.io]
+       │                                                  │                                 │
+       │                                                  │                    [5. Marketing / YouTube]
+       │                                                  │                                 │
+       │                                                  │                    [6. QA YouTube (VETO)]
+       │                                                  │                       │                │
+       └──── Métricas itch.io + YouTube Analytics ────────┴────────── BLOCKED ────┘    APPROVED ───┴──► [upload_youtube.py]
 ```
 
 ---
@@ -65,3 +67,14 @@ El estudio opera mediante 6 roles especializados con responsabilidades claras y 
   - Guion, título, descripción y clips del YouTube Short / devlog (`games/<slug>/marketing/youtube-plan.md`).
   - Análisis semanal de métricas (clics, retención, comentarios) para el informe semanal.
 - **Restricciones:** Cero spam, cero clickbait engañoso, cero cuentas falsas.
+
+## 6. QA de YouTube (`youtube-qa`) — **PODER DE VETO**
+- **Misión:** Auditar cada Short (`9:16`) y devlog (`16:9`) **como un espectador real en móvil** antes de que se suba al canal, bloqueando cualquier vídeo con fallos de encuadre, márgenes grises/negros muertos, solapamiento de subtítulos/HUD, audio mudo o ritmo plano.
+- **Qué hace en la práctica:**
+  - Ejecuta `pipelines/youtube/qa_video.py` sobre el `.mp4` candidato.
+  - Valida con `ffprobe` resolución exacta (`1080×1920` o `1920×1080`), códec `H.264`, FPS ≥ 24, duración en rango y nivel de audio audible (`> -35 dB`).
+  - Extrae fotogramas clave (`qa-frames/frame_01_hook.png`, `frame_02_mid.png`, `frame_03_late.png`, `frame_04_endcard.png`), comprueba automáticamente que no existen cuadrantes muertos ni barras asimétricas, y **revisa visualmente cada fotograma** antes de aprobar.
+- **Entregables:**
+  - `games/<slug>/marketing/youtube-qa-verdict.json` (`APPROVED` o `BLOCKED`).
+  - Fotogramas auditados en `games/<slug>/marketing/assets/qa-frames/`.
+- **Autoridad:** `pipelines/youtube/upload_youtube.py` **se niega a subir ningún vídeo** sin un veredicto `APPROVED` que coincida exactamente con el archivo `.mp4`.

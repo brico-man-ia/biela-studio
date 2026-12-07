@@ -6,12 +6,10 @@ Construir y operar un estudio de videojuegos 100% IA que combina dos líneas com
 - **Pista A — Microjuegos rápidos (< 5 min):** Una sola mecánica clara, entrega rápida, jugables al instante en navegador (itch.io) y diseñados para Shorts de YouTube. Sirven para probar ideas frescas, aprender rápido del feedback real y construir audiencia.
 - **Pista B — Proyecto Grande (*Flagship*):** Un juego más largo, profundo y ambicioso desarrollado de forma incremental por hitos (*Vertical Slice → Sistemas Core → Contenido → Pulido*), sin prisa por entregarlo en una semana. Aporta profundidad al catálogo y alimenta devlogs periódicos de YouTube (`16:9` + Shorts de progreso).
 
-## 2. Gobernanza por Fases
-
-### Fase 1 (Actual): Supervisión humana por publicación
-- **Cada publicación externa** (juego en itch.io, vídeo/Short en YouTube, cambio de identidad pública) requiere aprobación explícita del fundador humano antes de ejecutarse.
-- El estudio diseña, programa, compone audio, ejecuta QA real, prepara builds, redacta páginas/guiones y genera los informes semanales de forma autónoma.
-- Las decisiones internas de arquitectura, balanceo y QA se documentan en el repositorio y se resumen en el informe semanal.
+## 2. Gobernanza — Operación Desatendida con Doble Gate de QA
+- **Operación autónoma de principio a fin:** Una vez configuradas las credenciales de despliegue (`BUTLER_API_KEY` y YouTube OAuth), el estudio diseña, programa, compone audio, ejecuta QA real, publica builds en itch.io (`butler push`), sube Shorts/devlogs a YouTube (`upload_youtube.py`), descarga métricas y comentarios reales (`fetch_analytics.py`) y toma decisiones de iteración de forma desatendida.
+- **Doble poder de veto obligatorio:** Ningún juego se sube a itch.io sin `qa-verdict.json = APPROVED` (`qa-gatekeeper`), y ningún vídeo se sube a YouTube sin `youtube-qa-verdict.json = APPROVED` + inspección visual de fotogramas (`youtube-qa`).
+- **Trazabilidad total:** Todas las decisiones de producto, balanceo, QA y análisis de métricas quedan registradas en Git (`reports/` y `games/<slug>/`).
 
 ## 3. Reglas Éticas y de Integridad
 - **Declaración explícita de IA:** Todos los juegos en itch.io llevarán marcada la divulgación de contenido generado por IA y una nota visible explicando qué partes fueron generadas por IA (en nuestro caso: diseño, código, arte procedural, audio procedural y copy).
