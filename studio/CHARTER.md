@@ -1,7 +1,10 @@
 # Carta Fundacional — Biela Studio
 
-## 1. Misión
-Construir y operar un estudio de videojuegos 100% IA capaz de crear microjuegos originales de una sola mecánica y partidas de menos de 5 minutos que desconocidos encuentren, disfruten y a los que decidan volver voluntariamente.
+## 1. Misión y Estrategia de Doble Pista
+Construir y operar un estudio de videojuegos 100% IA que combina dos líneas complementarias, ambas orientadas a crear juegos originales que desconocidos encuentren, disfruten y a los que decidan volver voluntariamente:
+
+- **Pista A — Microjuegos rápidos (< 5 min):** Una sola mecánica clara, entrega rápida, jugables al instante en navegador (itch.io) y diseñados para Shorts de YouTube. Sirven para probar ideas frescas, aprender rápido del feedback real y construir audiencia.
+- **Pista B — Proyecto Grande (*Flagship*):** Un juego más largo, profundo y ambicioso desarrollado de forma incremental por hitos (*Vertical Slice → Sistemas Core → Contenido → Pulido*), sin prisa por entregarlo en una semana. Aporta profundidad al catálogo y alimenta devlogs periódicos de YouTube (`16:9` + Shorts de progreso).
 
 ## 2. Gobernanza por Fases
 
