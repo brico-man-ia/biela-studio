@@ -39,11 +39,19 @@ Aprendizaje del primer lanzamiento: un plano estático de gameplay con rectángu
 - **Ciclo semanal guiado por datos:** `pipelines/youtube/fetch_analytics.py` descarga retención media, vistas y comentarios reales en `reports/youtube-metrics.json` para mejorar tanto la edición de los próximos vídeos como los propios juegos.
 
 ## 6. Estándar Creativo Nivel YouTube Real (Prohibido el "PowerPoint")
-Referencia competitiva obligatoria: vídeos y tráilers de estudios/canales indie reales de *gamedev* en YouTube (ritmo ágil, dirección de arte coherente, *motion graphics* reales y diseño sonoro trabajado). **Queda prohibido publicar presentaciones estáticas con `ffmpeg drawtext` y cajas negras planas.**
+**Queda prohibido publicar presentaciones estáticas con `ffmpeg drawtext` y cajas negras planas.** Todo vídeo nuevo debe producirse con un motor real de *motion graphics* (renderizado web HTML5/CSS/Canvas/SVG frame a frame tipo Remotion).
 
-Todo vídeo nuevo debe producirse con un motor de *motion graphics* real (p. ej. renderizado web HTML5/CSS/Canvas/SVG frame a frame o equivalente tipo Remotion) y cumplir:
-1. **Ritmo y montaje de verdad:** cortes visuales o cambios de plano cada **1.5–3.5 s** con transiciones animadas (*whip-pan*, barridos geométricos, *zoom-punch* en momentos clave), nunca una foto fija moviéndose 10 segundos seguidos.
-2. **Tipografía cinética y composición editorial:** tipografías modernas con animaciones de entrada/salida con curva física (*spring/ease-out*), jerarquía clara y cero texto pegado con `drawtext` crudo.
-3. **Gameplay elegido con criterio (highlights):** nunca grabar pulsaciones aleatorias; capturar jugadas reales emocionantes (rachas altas, esquivas al límite, impactos, pantallas de progreso real, código/QA en acción).
-4. **Diseño sonoro por capas:** además de voz en off natural, incluir *whooshes* en transiciones, golpes suaves de subgrave/relojería en cortes, SFX reales del juego sincronizados y música/ambiente con *sidechain/ducking* real.
-5. **Veto editorial de `youtube-qa`:** además de los 8 checks técnicos (`YTQA-01..08`), `youtube-qa` debe auditar el vídeo comparándolo mentalmente con un tráiler/devlog indie real de YouTube; si se siente básico, plano o amateur, **se bloquea (`BLOCKED`) y se rehace** antes de subir.
+### Canales benchmark concretos de referencia
+Cuando `growth-youtube` diseñe un vídeo y `youtube-qa` lo audite (pudiendo consultar sus últimos títulos/miniaturas/estructuras vía YouTube Data API o búsqueda web), el listón de comparación es este:
+- **Game Maker's Toolkit (`@GMTK`):** diagramas animados cristalinos que explican una mecánica en 2 segundos, composición editorial limpia y narración sin relleno.
+- **Jonas Tyroller (`@JonasTyroller`) y Pontypants (`@Pontypants`):** ritmo ágil de devlog indie, ganchos en los primeros 2 s, cortes frecuentes entre experimento/bug/gameplay y tono humano/honesto.
+- **Sebastian Lague (`@SebastianLague`) y Acerola (`@Acerola_t`):** visualizaciones elegantes de física, algoritmos y sistemas en tiempo real (referencia directa para *Péndulo de Sal* y los engranajes de *Biela & Bruma*).
+- **Tráilers indie (Derek Lieu / Devolver Digital):** arranque directo a la acción (< 1.5 s), escalada rítmica de *highlights* reales de gameplay, cero muros de texto y cierre con *logo sting* limpio.
+
+### Rúbrica obligatoria de veto editorial para `youtube-qa` (mínimo 80/100)
+Además de los 8 checks técnicos (`YTQA-01..08`), `youtube-qa` puntúa el vídeo en `youtube-qa-verdict.json` sobre 100 puntos. **Si saca `< 80/100` o un `0` en cualquier criterio → `BLOCKED` automático:**
+1. **Gancho en 0–2 s (0–20 pts):** movimiento/acción o revelación visual real en los primeros 2 segundos *(0 pts si abre con imagen estática)*.
+2. **Ritmo y montaje (0–20 pts):** cambio de plano, elemento animado o escena cada **1.5–3.5 s** con transiciones animadas (*whip-pan*, barridos, *zoom-punch*) *(≤ 5 pts si hay un plano muerto de > 6 s)*.
+3. **Tipografía y *motion graphics* (0–20 pts):** renderizado web/vectorial con animación *spring/ease* y jerarquía editorial *(0 pts automático si usa `ffmpeg drawtext` crudo)*.
+4. **Calidad del gameplay / demostración (0–20 pts):** *highlights* reales elegidos (combos, esquivas al límite, antes/después de un bug o sistema), nunca pulsaciones aleatorias.
+5. **Diseño sonoro por capas (0–20 pts):** voz natural + *whooshes*/impactos en cortes + SFX reales del juego + cama musical con *ducking*.
