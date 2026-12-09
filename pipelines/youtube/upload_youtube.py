@@ -159,6 +159,52 @@ def post_top_comment(token: str, video_id: str, comment_text: str) -> dict:
         return json.loads(resp.read().decode("utf-8"))
 
 
+def get_make_config() -> tuple[str, str]:
+    webhook_url = os.environ.get("MAKE_YOUTUBE_WEBHOOK_URL", "").strip()
+    api_key = os.environ.get("MAKE_WEBHOOK_API_KEY", "").strip()
+    cfg_file = Path.home() / ".config" / "biela-studio" / "make_webhook.json"
+    if cfg_file.exists():
+        cfg = json.loads(cfg_file.read_text())
+        webhook_url = webhook_url or cfg.get("webhook_url", "")
+        api_key = api_key or cfg.get("api_key", "")
+    return webhook_url, api_key
+
+
+def resolve_raw_github_url(video_path: Path) -> str:
+    repo_root = Path(__file__).resolve().parents[2]
+    rel = video_path.resolve().relative_to(repo_root)
+    return f"https://raw.githubusercontent.com/brico-man-ia/biela-studio/main/{rel.as_posix()}"
+
+
+def upload_via_make(
+    webhook_url: str,
+    api_key: str,
+    video_url: str,
+    title: str,
+    description: str,
+    tags: list[str],
+    privacy: str,
+) -> tuple[int, str]:
+    payload = {
+        "video_url": video_url,
+        "title": title,
+        "description": description,
+        "tags": tags,
+        "privacy": privacy,
+    }
+    headers = {"Content-Type": "application/json; charset=UTF-8"}
+    if api_key:
+        headers["x-make-apikey"] = api_key
+    req = urllib.request.Request(
+        webhook_url,
+        data=json.dumps(payload).encode("utf-8"),
+        method="POST",
+        headers=headers,
+    )
+    with urllib.request.urlopen(req, timeout=45) as resp:
+        return resp.status, resp.read().decode("utf-8", errors="ignore")
+
+
 def main():
     parser = argparse.ArgumentParser(description="Biela Studio Unattended YouTube Uploader")
     parser.add_argument("video", help="Path to QA-approved MP4 file")
@@ -168,6 +214,8 @@ def main():
     parser.add_argument("--privacy", choices=["public", "unlisted", "private"], default="public")
     parser.add_argument("--comment", help="Optional top-level comment to post right after upload")
     parser.add_argument("--verdict", help="Path to youtube-qa-verdict.json")
+    parser.add_argument("--via", choices=["auto", "make", "direct"], default="auto")
+    parser.add_argument("--video-url", help="Explicit public URL for Make.com HTTP Get a file")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
 
@@ -185,8 +233,23 @@ def main():
         print("==> [DRY-RUN] Validación QA OK. Listo para subir a YouTube.")
         sys.exit(0)
 
-    token = get_access_token()
     tags = [t.strip() for t in args.tags.split(",") if t.strip()]
+    webhook_url, api_key = get_make_config()
+    use_make = (args.via == "make") or (args.via == "auto" and bool(webhook_url))
+
+    if use_make:
+        if not webhook_url:
+            print("ERROR: Missing MAKE_YOUTUBE_WEBHOOK_URL.", file=sys.stderr)
+            sys.exit(2)
+        v_url = args.video_url or resolve_raw_github_url(video_path)
+        print(f"==> Enviando a Make.com (video_url={v_url})...")
+        code, body = upload_via_make(
+            webhook_url, api_key, v_url, args.title, args.description, tags, args.privacy
+        )
+        print(f"==> Make.com respondió HTTP {code}: {body.strip()}")
+        return
+
+    token = get_access_token()
     result = upload_video(token, video_path, args.title, args.description, tags, args.privacy)
     video_id = result.get("id")
     print(f"==> Subido con éxito: https://youtu.be/{video_id}")
