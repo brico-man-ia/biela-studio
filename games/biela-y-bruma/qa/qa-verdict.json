@@ -1,24 +1,16 @@
 {
   "status": "APPROVED",
   "game": "biela-y-bruma",
-  "milestone": "M0",
-  "checked_at": "2026-12-11T15:03:16.040408+00:00",
-  "load_sec": 0.639,
+  "version": "0.2.0",
+  "checked_at": "2026-12-11T16:23:37.976928+00:00",
+  "load_sec": 0.635,
   "checks": {
     "QA-01_clean_load_no_errors": true,
-    "QA-02_pulses_damage_and_shield": true,
-    "QA-03_real_canvas_part_placement": true,
-    "QA-04_overdrive_physics_and_overheat": true,
+    "QA-02_guided_gear_connects_power": true,
+    "QA-03_level1_defeats_enemy": true,
+    "QA-04_level2_shield_and_cannon": true,
     "QA-05_audio_mute_toggle": true,
     "QA-06_visual_evidence": true
   },
-  "metrics": {
-    "battery_4_pulses_damage": 490,
-    "battery_4_pulses_shield": 132,
-    "overdrive_8_pulses_damage": 1080,
-    "overdrive_overheats": 2,
-    "console_errors": [],
-    "page_errors": []
-  },
-  "summary": "Biela & Bruma M0 passed all 6 real Playwright QA checks (gears, pistons, springs, valves, heat/overheat, canvas placement, audio mute)."
+  "summary": "Biela & Bruma v0.2 (4x4 puzzle-combat) passed all 6 real Playwright QA checks."
 }

@@ -1,444 +1,339 @@
-// Biela & Bruma — Hito M0: Deterministic 6x6 Mechanical Transmission Engine
-export const GRID_SIZE = 6;
+// Biela & Bruma v0.2 — Streamlined 4x4 Mechanical Puzzle-Combat Engine
+// Designed for 3-second clarity: Boiler -> Gear -> Cannon/Shield -> Overdrive.
+export const GRID_SIZE = 4;
 
-export const PART_DEFS = {
+export const PARTS = {
   boiler: {
     id: "boiler",
-    name: "Caldera Central",
+    name: "Caldera",
     short: "Caldera",
-    desc: "Genera 1.0 par motor en sentido horario cada pulso.",
-    color: "#e69b3a",
-    rotatable: false,
+    icon: "🔥",
+    color: "#f0a038",
+    desc: "Motor fijo. Envía energía a las casillas adyacentes.",
     placeable: false,
   },
   gear: {
     id: "gear",
-    name: "Engranaje 1:1",
+    name: "Engranaje",
     short: "Engranaje",
-    desc: "Transmite giro a piezas adyacentes e invierte el sentido.",
-    color: "#d9b05c",
-    rotatable: false,
+    icon: "⚙️",
+    color: "#e0b15a",
+    desc: "Conecta y lleva la energía de la Caldera a piezas vecinas.",
     placeable: true,
   },
-  gear_fast: {
-    id: "gear_fast",
-    name: "Engranaje 1:2",
-    short: "Multiplicador",
-    desc: "Multiplica el par ×1.6, pero genera +18 de calor por pulso.",
-    color: "#e87e42",
-    rotatable: false,
+  cannon: {
+    id: "cannon",
+    name: "Cañón",
+    short: "Cañón",
+    icon: "💥",
+    color: "#e87846",
+    desc: "Con energía, dispara al enemigo (+12 daño × potencia).",
     placeable: true,
   },
-  piston: {
-    id: "piston",
-    name: "Biela de Émbolo",
-    short: "Biela",
-    desc: "Convierte giro adyacente en impacto lineal (10 × par). Rota con R.",
-    color: "#c9c0b1",
-    rotatable: true,
+  shield: {
+    id: "shield",
+    name: "Escudo",
+    short: "Escudo",
+    icon: "🛡️",
+    color: "#69c9a8",
+    desc: "Con energía, bloquea el ataque enemigo (+10 escudo × potencia).",
     placeable: true,
   },
-  spring: {
-    id: "spring",
-    name: "Muelle Espiral",
-    short: "Muelle",
-    desc: "Acumula 3 cargas de giro y libera una ráfaga masiva (36 × par).",
-    color: "#69b8d4",
-    rotatable: false,
-    placeable: true,
-  },
-  valve: {
-    id: "valve",
-    name: "Válvula de Bruma",
-    short: "Válvula",
-    desc: "Enfría -24 calor a vecinos y genera +8 escudo de vapor.",
-    color: "#7cc7a8",
-    rotatable: false,
-    placeable: true,
-  },
-  lens: {
-    id: "lens",
-    name: "Lente de Ámbar",
-    short: "Lente",
-    desc: "Amplifica ×1.8 cualquier disparo de biela que cruce su celda.",
-    color: "#f5c84c",
-    rotatable: false,
+  boost: {
+    id: "boost",
+    name: "Multiplicador ×2",
+    short: "Turbo ×2",
+    icon: "⚡",
+    color: "#f7d459",
+    desc: "Duplica la potencia (×2) de todo lo que pase por él.",
     placeable: true,
   },
 };
 
-export const DIRS = [
-  { dx: 0, dy: -1, name: "N" },
-  { dx: 1, dy: 0, name: "E" },
-  { dx: 0, dy: 1, name: "S" },
-  { dx: -1, dy: 0, name: "O" },
+export const LEVELS = [
+  {
+    id: 1,
+    title: "Nivel 1 · Primer Chispazo",
+    hint: "Coloca 1 Engranaje en la casilla iluminada para unir la Caldera con el Cañón y pulsa DISPARAR.",
+    enemyName: "Centinela Oxidado",
+    enemyHp: 24,
+    enemyAtk: 6,
+    playerHp: 30,
+    inventory: { gear: 2, cannon: 1, shield: 0, boost: 0 },
+    guideCell: { x: 1, y: 1 },
+    initial: [
+      { x: 0, y: 1, type: "boiler", fixed: true },
+      { x: 2, y: 1, type: "cannon", fixed: true },
+    ],
+  },
+  {
+    id: 2,
+    title: "Nivel 2 · Defensa de Vapor",
+    hint: "Este enemigo pega fuerte (14). Conecta un Escudo junto a tus engranajes para bloquear su golpe.",
+    enemyName: "Ariete de Bronce",
+    enemyHp: 48,
+    enemyAtk: 14,
+    playerHp: 30,
+    inventory: { gear: 3, cannon: 2, shield: 2, boost: 0 },
+    guideCell: { x: 1, y: 2 },
+    initial: [
+      { x: 1, y: 1, type: "boiler", fixed: true },
+      { x: 2, y: 1, type: "cannon", fixed: false },
+    ],
+  },
+  {
+    id: 3,
+    title: "Nivel 3 · Multiplicador ×2",
+    hint: "El Turbo ×2 duplica la potencia que pasa por él. Ponlo entre la Caldera y tus Cañones.",
+    enemyName: "Torre Blindada",
+    enemyHp: 85,
+    enemyAtk: 16,
+    playerHp: 35,
+    inventory: { gear: 3, cannon: 2, shield: 2, boost: 1 },
+    guideCell: { x: 1, y: 1 },
+    initial: [
+      { x: 0, y: 1, type: "boiler", fixed: true },
+      { x: 2, y: 1, type: "cannon", fixed: false },
+    ],
+  },
+  {
+    id: 4,
+    title: "Nivel 4 · Doble Cadena",
+    hint: "Equilibra daño y escudo conectando dos ramas desde la Caldera central.",
+    enemyName: "Coloso de Bruma",
+    enemyHp: 130,
+    enemyAtk: 22,
+    playerHp: 40,
+    inventory: { gear: 4, cannon: 3, shield: 2, boost: 2 },
+    guideCell: null,
+    initial: [
+      { x: 1, y: 1, type: "boiler", fixed: true },
+    ],
+  },
+  {
+    id: 5,
+    title: "Nivel 5 · Jefe: El Relojero Abisal",
+    hint: "Combate final: encadena Multiplicadores ×2 para destrozar su coraza antes de que te derribe.",
+    enemyName: "El Relojero Abisal",
+    enemyHp: 210,
+    enemyAtk: 28,
+    playerHp: 45,
+    inventory: { gear: 5, cannon: 3, shield: 3, boost: 2 },
+    guideCell: null,
+    initial: [
+      { x: 1, y: 2, type: "boiler", fixed: true },
+    ],
+  },
 ];
 
-export const PRESETS = {
-  basic: {
-    name: "Relojería Básica",
-    parts: [
-      { x: 2, y: 2, type: "boiler", rot: 0 },
-      { x: 3, y: 2, type: "gear", rot: 0 },
-      { x: 4, y: 2, type: "piston", rot: 1 },
-      { x: 5, y: 2, type: "lens", rot: 0 },
-      { x: 2, y: 3, type: "gear", rot: 0 },
-      { x: 2, y: 4, type: "spring", rot: 0 },
-    ],
-  },
-  spring_battery: {
-    name: "Batería de Muelles",
-    parts: [
-      { x: 2, y: 2, type: "boiler", rot: 0 },
-      { x: 3, y: 2, type: "gear_fast", rot: 0 },
-      { x: 3, y: 1, type: "valve", rot: 0 },
-      { x: 4, y: 2, type: "gear", rot: 0 },
-      { x: 4, y: 1, type: "piston", rot: 1 },
-      { x: 5, y: 1, type: "lens", rot: 0 },
-      { x: 4, y: 3, type: "spring", rot: 0 },
-      { x: 2, y: 3, type: "gear_fast", rot: 0 },
-      { x: 1, y: 3, type: "valve", rot: 0 },
-      { x: 2, y: 4, type: "spring", rot: 0 },
-    ],
-  },
-  overdrive: {
-    name: "Sobrecarga Abisal",
-    parts: [
-      { x: 2, y: 2, type: "boiler", rot: 0 },
-      { x: 3, y: 2, type: "gear_fast", rot: 0 },
-      { x: 4, y: 2, type: "gear_fast", rot: 0 },
-      { x: 4, y: 1, type: "piston", rot: 1 },
-      { x: 5, y: 1, type: "lens", rot: 0 },
-      { x: 4, y: 3, type: "piston", rot: 1 },
-      { x: 5, y: 3, type: "lens", rot: 0 },
-      { x: 3, y: 3, type: "valve", rot: 0 },
-      { x: 1, y: 2, type: "gear", rot: 0 },
-      { x: 1, y: 1, type: "spring", rot: 0 },
-    ],
-  },
-};
+const ORTHO = [
+  { dx: 0, dy: -1 },
+  { dx: 1, dy: 0 },
+  { dx: 0, dy: 1 },
+  { dx: -1, dy: 0 },
+];
 
-export function createEngine() {
-  const grid = Array.from({ length: GRID_SIZE }, () => Array(GRID_SIZE).fill(null));
+export function createGame() {
   const state = {
-    grid,
+    levelIdx: 0,
+    grid: Array.from({ length: GRID_SIZE }, () => Array(GRID_SIZE).fill(null)),
+    inventory: {},
     turn: 0,
-    totalDamage: 0,
-    lastTurnDamage: 0,
-    totalShield: 0,
-    lastTurnShield: 0,
-    overheats: 0,
-    jams: 0,
-    events: [],
-    targetHp: 500,
-    targetMaxHp: 500,
-    targetsDefeated: 0,
+    playerHp: 30,
+    playerMaxHp: 30,
+    enemyHp: 24,
+    enemyMaxHp: 24,
+    enemyAtk: 6,
+    enemyName: "",
+    status: "playing", // playing | victory | defeat | campaign_clear
+    previewDamage: 0,
+    previewShield: 0,
+    links: [], // visual power conduits [{x1,y1,x2,y2,power}]
+    lastLog: "",
   };
 
-  function makeCell(type, rot = 0) {
+  function makeCell(type, fixed = false) {
     return {
       type,
-      rot: ((rot % 4) + 4) % 4,
-      spin: 0,      // +1 CW, -1 CCW, 0 idle
-      torque: 0,
-      heat: 0,
-      charge: 0,    // for springs (0..3)
-      locked: 0,    // turns locked due to overheat
-      jammed: false,
-      angle: 0,     // visual rotation angle
-      pulseAnim: 0, // visual kick (0..1)
+      fixed,
+      power: 0,
+      spin: 0,
+      angle: 0,
+      kick: 0,
     };
   }
 
-  function clearGrid() {
-    for (let y = 0; y < GRID_SIZE; y++) {
-      for (let x = 0; x < GRID_SIZE; x++) {
-        state.grid[y][x] = null;
-      }
-    }
-    state.grid[2][2] = makeCell("boiler", 0);
-  }
-
-  function loadPreset(presetKey) {
-    const preset = PRESETS[presetKey] || PRESETS.basic;
-    clearGrid();
-    state.grid[2][2] = null;
-    for (const p of preset.parts) {
-      if (p.x >= 0 && p.x < GRID_SIZE && p.y >= 0 && p.y < GRID_SIZE) {
-        state.grid[p.y][p.x] = makeCell(p.type, p.rot || 0);
-      }
-    }
+  function loadLevel(idx) {
+    const lv = LEVELS[idx] || LEVELS[0];
+    state.levelIdx = idx;
+    state.grid = Array.from({ length: GRID_SIZE }, () => Array(GRID_SIZE).fill(null));
+    state.inventory = { ...lv.inventory };
     state.turn = 0;
-    state.totalDamage = 0;
-    state.lastTurnDamage = 0;
-    state.totalShield = 0;
-    state.lastTurnShield = 0;
-    state.overheats = 0;
-    state.jams = 0;
-    state.targetHp = state.targetMaxHp;
-    state.targetsDefeated = 0;
-    state.events = [];
-    propagatePower();
-  }
+    state.playerHp = lv.playerHp;
+    state.playerMaxHp = lv.playerHp;
+    state.enemyHp = lv.enemyHp;
+    state.enemyMaxHp = lv.enemyHp;
+    state.enemyAtk = lv.enemyAtk;
+    state.enemyName = lv.enemyName;
+    state.status = "playing";
+    state.lastLog = lv.hint;
 
-  function placePart(x, y, type, rot = 0) {
-    if (x < 0 || x >= GRID_SIZE || y < 0 || y >= GRID_SIZE) return false;
-    const existing = state.grid[y][x];
-    if (existing && existing.type === "boiler") return false;
-    if (type === "erase") {
-      state.grid[y][x] = null;
-    } else if (PART_DEFS[type] && PART_DEFS[type].placeable) {
-      state.grid[y][x] = makeCell(type, rot);
-    } else {
-      return false;
+    for (const p of lv.initial) {
+      state.grid[p.y][p.x] = makeCell(p.type, !!p.fixed);
     }
-    propagatePower();
-    return true;
+    recomputePower();
   }
 
-  function rotatePart(x, y) {
-    if (x < 0 || x >= GRID_SIZE || y < 0 || y >= GRID_SIZE) return false;
-    const cell = state.grid[y][x];
-    if (!cell || !PART_DEFS[cell.type].rotatable) return false;
-    cell.rot = (cell.rot + 1) % 4;
-    return true;
-  }
-
-  function neighbors(x, y) {
-    const out = [];
-    for (const d of DIRS) {
-      const nx = x + d.dx;
-      const ny = y + d.dy;
-      if (nx >= 0 && nx < GRID_SIZE && ny >= 0 && ny < GRID_SIZE) {
-        out.push({ x: nx, y: ny, cell: state.grid[ny][nx] });
-      }
-    }
-    return out;
-  }
-
-  function propagatePower() {
-    // Reset dynamic power fields
+  function recomputePower() {
     for (let y = 0; y < GRID_SIZE; y++) {
       for (let x = 0; x < GRID_SIZE; x++) {
         const c = state.grid[y][x];
         if (!c) continue;
+        c.power = 0;
         c.spin = 0;
-        c.torque = 0;
-        c.jammed = false;
       }
     }
+    state.links = [];
 
     const queue = [];
     for (let y = 0; y < GRID_SIZE; y++) {
       for (let x = 0; x < GRID_SIZE; x++) {
         const c = state.grid[y][x];
         if (c && c.type === "boiler") {
+          c.power = 1;
           c.spin = 1;
-          c.torque = 1.0;
           queue.push({ x, y });
         }
       }
     }
 
-    let jamCount = 0;
+    const seenLinks = new Set();
     while (queue.length > 0) {
       const { x, y } = queue.shift();
       const src = state.grid[y][x];
-      if (!src || src.locked > 0 || src.jammed) continue;
-      if (src.type !== "boiler" && src.type !== "gear" && src.type !== "gear_fast") continue;
+      if (!src) continue;
+      if (src.type !== "boiler" && src.type !== "gear" && src.type !== "boost") continue;
 
-      const outTorque = src.type === "gear_fast" ? Math.min(4.0, src.torque * 1.6) : src.torque;
+      const outPower = src.type === "boost" ? Math.min(4, src.power * 2) : src.power;
       const nextSpin = -src.spin;
 
-      for (const nb of neighbors(x, y)) {
-        const dst = nb.cell;
-        if (!dst || dst.locked > 0) continue;
-        if (dst.type === "gear" || dst.type === "gear_fast") {
-          if (dst.spin === 0) {
-            dst.spin = nextSpin;
-            dst.torque = outTorque;
-            queue.push({ x: nb.x, y: nb.y });
-          } else if (dst.spin !== nextSpin) {
-            dst.jammed = true;
-            jamCount++;
-          } else if (outTorque > dst.torque + 0.01) {
-            dst.torque = outTorque;
-            queue.push({ x: nb.x, y: nb.y });
-          }
-        } else if (dst.type === "piston" || dst.type === "spring" || dst.type === "valve") {
-          if (outTorque > dst.torque) {
-            dst.torque = outTorque;
-            dst.spin = nextSpin;
+      for (const d of ORTHO) {
+        const nx = x + d.dx;
+        const ny = y + d.dy;
+        if (nx < 0 || nx >= GRID_SIZE || ny < 0 || ny >= GRID_SIZE) continue;
+        const dst = state.grid[ny][nx];
+        if (!dst || dst.type === "boiler") continue;
+
+        const key = x < nx || (x === nx && y < ny) ? `${x},${y}-${nx},${ny}` : `${nx},${ny}-${x},${y}`;
+        if (!seenLinks.has(key)) {
+          seenLinks.add(key);
+          state.links.push({ x1: x, y1: y, x2: nx, y2: ny, power: outPower });
+        }
+
+        if (outPower > dst.power) {
+          dst.power = outPower;
+          dst.spin = nextSpin;
+          if (dst.type === "gear" || dst.type === "boost") {
+            queue.push({ x: nx, y: ny });
           }
         }
       }
     }
-    state.jams = jamCount;
+
+    let dmg = 0;
+    let shd = 0;
+    for (let y = 0; y < GRID_SIZE; y++) {
+      for (let x = 0; x < GRID_SIZE; x++) {
+        const c = state.grid[y][x];
+        if (!c || c.power <= 0) continue;
+        if (c.type === "cannon") dmg += 12 * c.power;
+        if (c.type === "shield") shd += 10 * c.power;
+      }
+    }
+    state.previewDamage = dmg;
+    state.previewShield = shd;
   }
 
-  function stepPulse() {
+  function clickCell(x, y, selectedTool) {
+    if (state.status !== "playing") return { changed: false };
+    if (x < 0 || x >= GRID_SIZE || y < 0 || y >= GRID_SIZE) return { changed: false };
+    const existing = state.grid[y][x];
+
+    // Clicking an existing non-fixed piece removes it and refunds it to inventory
+    if (existing) {
+      if (existing.fixed) return { changed: false };
+      state.inventory[existing.type] = (state.inventory[existing.type] || 0) + 1;
+      state.grid[y][x] = null;
+      recomputePower();
+      return { changed: true, action: "removed", type: existing.type };
+    }
+
+    // Place selected tool if available in inventory
+    if (!selectedTool || !PARTS[selectedTool] || !PARTS[selectedTool].placeable) return { changed: false };
+    if ((state.inventory[selectedTool] || 0) <= 0) return { changed: false };
+
+    state.inventory[selectedTool]--;
+    state.grid[y][x] = makeCell(selectedTool, false);
+    recomputePower();
+    return { changed: true, action: "placed", type: selectedTool };
+  }
+
+  function fireTurn() {
+    if (state.status !== "playing") return null;
+    recomputePower();
     state.turn++;
-    state.lastTurnDamage = 0;
-    state.lastTurnShield = 0;
-    state.events = [];
 
-    // Decrement lock timers from prior turn
+    const dmg = state.previewDamage;
+    const shd = state.previewShield;
+    const firedCells = [];
+
     for (let y = 0; y < GRID_SIZE; y++) {
       for (let x = 0; x < GRID_SIZE; x++) {
         const c = state.grid[y][x];
-        if (c && c.locked > 0) {
-          c.locked--;
+        if (c && c.power > 0 && (c.type === "cannon" || c.type === "shield")) {
+          c.kick = 1.0;
+          firedCells.push({ x, y, type: c.type, value: c.type === "cannon" ? 12 * c.power : 10 * c.power });
         }
       }
     }
 
-    propagatePower();
+    state.enemyHp = Math.max(0, state.enemyHp - dmg);
+    let incoming = 0;
 
-    // 1. Heat generation & passive cooling
-    for (let y = 0; y < GRID_SIZE; y++) {
-      for (let x = 0; x < GRID_SIZE; x++) {
-        const c = state.grid[y][x];
-        if (!c) continue;
-        if (c.type === "gear_fast" && c.torque > 0 && !c.jammed && c.locked === 0) {
-          c.heat = Math.min(120, c.heat + 18);
-          for (const nb of neighbors(x, y)) {
-            if (nb.cell) nb.cell.heat = Math.min(120, nb.cell.heat + 8);
-          }
-        } else {
-          c.heat = Math.max(0, c.heat - 5);
-        }
+    if (state.enemyHp <= 0) {
+      state.status = state.levelIdx >= LEVELS.length - 1 ? "campaign_clear" : "victory";
+      state.lastLog = `¡${state.enemyName} derrotado con ${dmg} de daño!`;
+    } else {
+      incoming = Math.max(0, state.enemyAtk - shd);
+      state.playerHp = Math.max(0, state.playerHp - incoming);
+      if (state.playerHp <= 0) {
+        state.status = "defeat";
+        state.lastLog = `Tu autómata ha caído. Reorganiza tus piezas e inténtalo de nuevo.`;
+      } else {
+        state.lastLog = `Disparaste ${dmg} daño · Bloqueaste ${Math.min(shd, state.enemyAtk)} · Recibiste ${incoming} daño.`;
       }
     }
 
-    // 2. Valves cool neighbors & generate steam shield
-    for (let y = 0; y < GRID_SIZE; y++) {
-      for (let x = 0; x < GRID_SIZE; x++) {
-        const c = state.grid[y][x];
-        if (!c || c.type !== "valve" || c.torque <= 0 || c.locked > 0) continue;
-        c.pulseAnim = 1.0;
-        const shield = Math.round(8 * Math.min(2.5, c.torque));
-        state.lastTurnShield += shield;
-        state.totalShield += shield;
-        c.heat = Math.max(0, c.heat - 24);
-        for (const nb of neighbors(x, y)) {
-          if (nb.cell) nb.cell.heat = Math.max(0, nb.cell.heat - 24);
-        }
-        state.events.push({ type: "shield", x, y, value: shield });
-      }
-    }
-
-    // 3. Check overheats
-    for (let y = 0; y < GRID_SIZE; y++) {
-      for (let x = 0; x < GRID_SIZE; x++) {
-        const c = state.grid[y][x];
-        if (c && c.heat >= 100 && c.type !== "boiler") {
-          c.locked = 2;
-          c.heat = 35;
-          c.pulseAnim = 1.0;
-          state.overheats++;
-          state.events.push({ type: "overheat", x, y, value: 0 });
-        }
-      }
-    }
-
-    // 4. Pistons fire along facing axis (amplified by Amber Lenses)
-    for (let y = 0; y < GRID_SIZE; y++) {
-      for (let x = 0; x < GRID_SIZE; x++) {
-        const c = state.grid[y][x];
-        if (!c || c.type !== "piston" || c.torque <= 0 || c.locked > 0) continue;
-        c.pulseAnim = 1.0;
-        const d = DIRS[c.rot];
-        let mult = 1.0;
-        let lx = x + d.dx;
-        let ly = y + d.dy;
-        let hitLens = null;
-        while (lx >= 0 && lx < GRID_SIZE && ly >= 0 && ly < GRID_SIZE) {
-          const rayCell = state.grid[ly][lx];
-          if (rayCell && rayCell.type === "lens") {
-            mult *= 1.8;
-            rayCell.pulseAnim = 1.0;
-            hitLens = { x: lx, y: ly };
-          }
-          lx += d.dx;
-          ly += d.dy;
-        }
-        const dmg = Math.round(10 * c.torque * mult);
-        state.lastTurnDamage += dmg;
-        state.totalDamage += dmg;
-        state.events.push({
-          type: "piston",
-          x,
-          y,
-          dx: d.dx,
-          dy: d.dy,
-          amplified: mult > 1.01,
-          lens: hitLens,
-          value: dmg,
-        });
-      }
-    }
-
-    // 5. Springs charge & release bursts at 3/3
-    for (let y = 0; y < GRID_SIZE; y++) {
-      for (let x = 0; x < GRID_SIZE; x++) {
-        const c = state.grid[y][x];
-        if (!c || c.type !== "spring" || c.torque <= 0 || c.locked > 0) continue;
-        c.charge++;
-        c.pulseAnim = 0.7;
-        if (c.charge >= 3) {
-          c.charge = 0;
-          c.pulseAnim = 1.0;
-          const dmg = Math.round(36 * c.torque);
-          state.lastTurnDamage += dmg;
-          state.totalDamage += dmg;
-          state.events.push({ type: "spring_burst", x, y, value: dmg });
-        } else {
-          state.events.push({ type: "spring_charge", x, y, value: c.charge });
-        }
-      }
-    }
-
-    // Apply damage to practice automaton dummy
-    if (state.lastTurnDamage > 0) {
-      state.targetHp -= state.lastTurnDamage;
-      while (state.targetHp <= 0) {
-        state.targetsDefeated++;
-        state.targetHp += state.targetMaxHp;
-      }
-    }
-
-    return {
-      turn: state.turn,
-      damage: state.lastTurnDamage,
-      shield: state.lastTurnShield,
-      events: state.events,
-    };
+    return { dmg, shd, incoming, firedCells, status: state.status };
   }
 
-  function countParts() {
-    let n = 0;
-    let powered = 0;
-    for (let y = 0; y < GRID_SIZE; y++) {
-      for (let x = 0; x < GRID_SIZE; x++) {
-        const c = state.grid[y][x];
-        if (c) {
-          n++;
-          if (c.torque > 0) powered++;
-        }
-      }
+  function nextLevel() {
+    if (state.levelIdx + 1 < LEVELS.length) {
+      loadLevel(state.levelIdx + 1);
+      return true;
     }
-    return { total: n, powered };
+    loadLevel(0);
+    return false;
   }
 
-  loadPreset("spring_battery");
+  loadLevel(0);
 
   return {
     state,
-    loadPreset,
-    placePart,
-    rotatePart,
-    propagatePower,
-    stepPulse,
-    countParts,
+    loadLevel,
+    clickCell,
+    fireTurn,
+    nextLevel,
+    currentLevel: () => LEVELS[state.levelIdx],
   };
 }

@@ -49,9 +49,9 @@ Cuando `growth-youtube` diseñe un vídeo y `youtube-qa` lo audite (pudiendo con
 - **Tráilers indie (Derek Lieu / Devolver Digital):** arranque directo a la acción (< 1.5 s), escalada rítmica de *highlights* reales de gameplay, cero muros de texto y cierre con *logo sting* limpio.
 
 ### Rúbrica obligatoria de veto editorial para `youtube-qa` (mínimo 80/100)
-Además de los 8 checks técnicos (`YTQA-01..08`), `youtube-qa` puntúa el vídeo en `youtube-qa-verdict.json` sobre 100 puntos. **Si saca `< 80/100` o un `0` en cualquier criterio → `BLOCKED` automático:**
+Además de los 9 checks técnicos (`YTQA-01..09`, incluyendo **FPS únicos reales ≥ 18** para prohibir capturas entrecortadas a 10 fps de Playwright), `youtube-qa` puntúa el vídeo en `youtube-qa-verdict.json` sobre 100 puntos. **Si saca `< 80/100` o un `0` en cualquier criterio → `BLOCKED` automático:**
 1. **Gancho en 0–2 s (0–20 pts):** movimiento/acción o revelación visual real en los primeros 2 segundos *(0 pts si abre con imagen estática)*.
-2. **Ritmo y montaje (0–20 pts):** cambio de plano, elemento animado o escena cada **1.5–3.5 s** con transiciones animadas (*whip-pan*, barridos, *zoom-punch*) *(≤ 5 pts si hay un plano muerto de > 6 s)*.
-3. **Tipografía y *motion graphics* (0–20 pts):** renderizado web/vectorial con animación *spring/ease* y jerarquía editorial *(0 pts automático si usa `ffmpeg drawtext` crudo)*.
-4. **Calidad del gameplay / demostración (0–20 pts):** *highlights* reales elegidos (combos, esquivas al límite, antes/después de un bug o sistema), nunca pulsaciones aleatorias.
-5. **Diseño sonoro por capas (0–20 pts):** voz natural + *whooshes*/impactos en cortes + SFX reales del juego + cama musical con *ducking*.
+2. **Ritmo y montaje (0–20 pts):** cambio de plano, elemento animado o escena cada **1.5–3.0 s** con transiciones animadas y encuadres variados *(0 pts si mantiene la misma caja fija 15 s cambiando solo el texto inferior)*.
+3. **Tipografía y *motion graphics* (0–20 pts):** renderizado web/vectorial a 30 fps reales con animación *spring/ease* y jerarquía editorial *(0 pts automático si usa `ffmpeg drawtext` crudo)*.
+4. **Calidad del gameplay / demostración (0–20 pts):** *highlights* reales elegidos (combos, esquivas al límite, victorias, antes/después de un bug o sistema), nunca pulsaciones aleatorias.
+5. **Audio y voz (0–20 pts):** **prohibida la voz TTS plana "estándar IA" leyendo viñetas**. En Shorts de juego priorizar **tráiler rítmico sin locutor robótico** (música enérgica + SFX reales del juego sincronizados a cada corte + micro-titulares de 2–4 palabras). Si se usa voz en devlogs, debe ser natural, conversacional y con ritmo real.

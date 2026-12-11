@@ -144,10 +144,11 @@ def check_motion_jitter(video_path: Path) -> dict:
         for a, b in zip(imgs, imgs[1:]):
             d = ImageStat.Stat(ImageChops.difference(a, b)).mean[0]
             diffs.append(round(d, 4))
-        # Ignore duplicate frames from variable-fps screencasts; check sawtooth jitter on active motion frames
+        # Check both sawtooth jitter AND real unique-frame rate (blocks choppy ~10fps Playwright screencasts!)
         active = [d for d in diffs if d > 0.08]
+        unique_ratio = len(active) / max(1, len(diffs))
         if len(active) < 4:
-            return {"diffs": diffs, "jitter_ratio": 0.0, "flip_rate": 0.0, "passed": True}
+            return {"diffs": diffs, "jitter_ratio": 0.0, "flip_rate": 0.0, "unique_ratio": round(unique_ratio, 2), "passed": True, "smooth_fps": unique_ratio >= 0.60}
         mean_d = sum(active) / len(active)
         var = sum((x - mean_d) ** 2 for x in active) / len(active)
         ratio = (var ** 0.5) / mean_d
@@ -155,7 +156,14 @@ def check_motion_jitter(video_path: Path) -> dict:
         flips = sum(1 for a, b in zip(signs, signs[1:]) if a != 0 and b != 0 and a != b)
         flip_rate = flips / max(1, len(signs) - 1)
         is_jitter = (ratio > 0.75 and flip_rate >= 0.65)
-        return {"diffs": diffs, "jitter_ratio": round(ratio, 3), "flip_rate": round(flip_rate, 2), "passed": not is_jitter}
+        return {
+            "diffs": diffs,
+            "jitter_ratio": round(ratio, 3),
+            "flip_rate": round(flip_rate, 2),
+            "unique_ratio": round(unique_ratio, 2),
+            "passed": not is_jitter,
+            "smooth_fps": unique_ratio >= 0.60,
+        }
 
 
 def main():
@@ -210,6 +218,7 @@ def main():
         "YTQA-06_symmetric_full_bleed_framing": not any_asymmetric_edges,
         "YTQA-07_active_center_content": not any_flat_center,
         "YTQA-08_smooth_no_jitter": jitter_info["passed"],
+        "YTQA-09_real_unique_fps": jitter_info.get("smooth_fps", True),
     }
 
     all_passed = all(checks.values())
