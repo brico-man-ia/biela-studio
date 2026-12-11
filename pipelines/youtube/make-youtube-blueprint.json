@@ -24,6 +24,9 @@
       },
       "mapper": {
         "url": "{{1.video_url}}",
+        "method": "get",
+        "headers": [],
+        "qs": [],
         "serializeUrl": false,
         "shareCookies": false
       },

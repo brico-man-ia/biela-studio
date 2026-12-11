@@ -28,6 +28,14 @@ const CATALOG_META = {
       "Pesa de latón sobre porcelana viva: mantén pulsado para acortar el hilo y acelerar; suelta para expandir tu órbita, encadena cristales de sal y esquiva las grietas.",
     tags: ["1 botón", "Física real", "Semilla diaria", "Web Audio"],
   },
+  "biela-y-bruma": {
+    title: "Biela & Bruma (Prototipo M0)",
+    subtitle: "Placa 6×6 · Engranajes físicos · Proyecto Grande",
+    track: "Pista B · Prototipo Jugable",
+    blurb:
+      "Ensambla engranajes 1:1 y 1:2, bielas, muelles espirales, válvulas de vapor y lentes de ámbar sobre una placa mecánica real. Prueba sinergias y gestiona el sobrecalentamiento.",
+    tags: ["Roguelite táctico", "Engranajes físicos", "Hito M0", "Web Audio"],
+  },
 };
 
 const playableGames = [];
@@ -237,26 +245,6 @@ const indexHtml = `<!DOCTYPE html>
 
     <main class="grid">
       ${cardsHtml}
-
-      <article class="card upcoming">
-        <div class="upcoming-hero">
-          <span class="pill">Pista B · En desarrollo (M0)</span>
-          <div class="gear">⚙️</div>
-          <strong>Biela &amp; Bruma</strong>
-          <small>Roguelite táctico de construcción de autómatas</small>
-        </div>
-        <div class="card-body">
-          <h2>Biela &amp; Bruma</h2>
-          <p class="sub">Proyecto Grande · Desarrollo incremental por hitos</p>
-          <p class="blurb">
-            Ensambla engranajes, bielas, muelles y válvulas de vapor con transmisión mecánica real en una placa 6×6 y lanza tu autómata a expediciones por turnos.
-          </p>
-          <div class="tags">
-            <span>Roguelite táctico</span><span>Engranajes físicos</span><span>Devlogs</span>
-          </div>
-          <a class="play-btn secondary" href="https://github.com/brico-man-ia/biela-studio/blob/main/games/biela-y-bruma/GAME.md" target="_blank" rel="noopener">Ver hoja de ruta (GDD) →</a>
-        </div>
-      </article>
     </main>
 
     <footer>

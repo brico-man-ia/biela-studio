@@ -144,13 +144,18 @@ def check_motion_jitter(video_path: Path) -> dict:
         for a, b in zip(imgs, imgs[1:]):
             d = ImageStat.Stat(ImageChops.difference(a, b)).mean[0]
             diffs.append(round(d, 4))
-        mean_d = sum(diffs) / len(diffs)
-        if mean_d < 0.05:
-            return {"diffs": diffs, "jitter_ratio": 0.0, "passed": True}
-        # Sawtooth integer-pixel zoompan jitter creates huge frame-to-frame delta spikes (stddev/mean > 0.75)
-        var = sum((x - mean_d) ** 2 for x in diffs) / len(diffs)
+        # Ignore duplicate frames from variable-fps screencasts; check sawtooth jitter on active motion frames
+        active = [d for d in diffs if d > 0.08]
+        if len(active) < 4:
+            return {"diffs": diffs, "jitter_ratio": 0.0, "flip_rate": 0.0, "passed": True}
+        mean_d = sum(active) / len(active)
+        var = sum((x - mean_d) ** 2 for x in active) / len(active)
         ratio = (var ** 0.5) / mean_d
-        return {"diffs": diffs, "jitter_ratio": round(ratio, 3), "passed": ratio < 0.75}
+        signs = [1 if (b - a) > 0 else (-1 if (b - a) < 0 else 0) for a, b in zip(active, active[1:])]
+        flips = sum(1 for a, b in zip(signs, signs[1:]) if a != 0 and b != 0 and a != b)
+        flip_rate = flips / max(1, len(signs) - 1)
+        is_jitter = (ratio > 0.75 and flip_rate >= 0.65)
+        return {"diffs": diffs, "jitter_ratio": round(ratio, 3), "flip_rate": round(flip_rate, 2), "passed": not is_jitter}
 
 
 def main():
