@@ -62,19 +62,43 @@ def verify_qa_gate(video_path: Path, verdict_path: Path):
         )
         sys.exit(3)
     verdict = json.loads(verdict_path.read_text())
-    if verdict.get("status") != "APPROVED":
+    if verdict.get("technical_status") != "PASSED":
         print(
-            f"BLOQUEADO POR YOUTUBE-QA: status={verdict.get('status')} — {verdict.get('summary')}",
+            f"BLOQUEADO POR YOUTUBE-QA TÉCNICO: technical_status={verdict.get('technical_status')} — {verdict.get('summary')}",
             file=sys.stderr,
         )
         sys.exit(4)
+    if verdict.get("status") != "APPROVED":
+        print(
+            f"BLOQUEADO POR YOUTUBE-QA EDITORIAL: status={verdict.get('status')} (falta revisión editorial adversarial >=80/100).",
+            file=sys.stderr,
+        )
+        sys.exit(4)
+
+    ed = verdict.get("editorial_review")
+    required_keys = ("hook", "pacing", "motion_graphics", "gameplay", "audio")
+    if not isinstance(ed, dict) or not all(isinstance(ed.get(k), (int, float)) for k in required_keys):
+        print(
+            "BLOQUEADO: Falta `editorial_review` con las 5 puntuaciones (hook, pacing, motion_graphics, gameplay, audio).",
+            file=sys.stderr,
+        )
+        sys.exit(4)
+    scores = [ed[k] for k in required_keys]
+    total = sum(scores)
+    if any(s <= 0 for s in scores) or total < 80:
+        print(
+            f"BLOQUEADO POR CALIDAD EDITORIAL: total={total}/100 (mínimo 80 y ningún criterio en 0). Detalle: {ed}",
+            file=sys.stderr,
+        )
+        sys.exit(4)
+
     if Path(verdict.get("video", "")).resolve() != video_path.resolve():
         print(
             "BLOQUEADO: youtube-qa-verdict.json corresponde a otro archivo de vídeo. Re-ejecuta qa_video.py.",
             file=sys.stderr,
         )
         sys.exit(5)
-    print("  [OK] YouTube QA Veredicto: APPROVED")
+    print(f"  [OK] YouTube QA Técnico (PASSED) + Editorial ({total}/100, reviewer={ed.get('reviewer', 'independent')}): APPROVED")
 
 
 def upload_video(

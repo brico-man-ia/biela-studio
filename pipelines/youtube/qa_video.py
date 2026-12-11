@@ -222,11 +222,14 @@ def main():
     }
 
     all_passed = all(checks.values())
-    status = "APPROVED" if all_passed else "BLOCKED"
+    tech_status = "PASSED" if all_passed else "BLOCKED"
+    # Technical pass alone NEVER approves upload: an adversarial youtube-qa review (>=80/100) is required.
+    status = "PENDING_EDITORIAL_QA" if all_passed else "BLOCKED"
     failed = [k for k, v in checks.items() if not v]
 
     verdict = {
         "status": status,
+        "technical_status": tech_status,
         "format": args.format,
         "video": str(video_path),
         "checked_at": datetime.now(timezone.utc).isoformat(),
@@ -238,14 +241,16 @@ def main():
             "duration_sec": round(duration, 2),
             "max_audio_db": max_vol_db,
             "size_kb": round(video_path.stat().st_size / 1024.0, 1),
+            "unique_frame_ratio": jitter_info.get("unique_ratio", 1.0),
         },
         "checks": checks,
         "failed_checks": failed,
+        "editorial_review": None,
         "frame_analysis": frame_reports,
         "summary": (
-            "All YouTube QA automated checks passed; keyframes extracted for visual verification."
+            "Technical checks YTQA-01..09 PASSED. Awaiting adversarial youtube-qa editorial review (>=80/100) before APPROVED."
             if all_passed
-            else f"BLOCKED by youtube-qa: failed {', '.join(failed)}"
+            else f"BLOCKED by youtube-qa technical checks: failed {', '.join(failed)}"
         ),
     }
 
