@@ -168,6 +168,7 @@
       <div id="overlay" class="overlay">
         <h2 id="ov-title">¡Victoria!</h2>
         <p id="ov-desc"></p>
+        <div id="ov-rewards" style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;"></div>
         <button id="ov-btn" class="primary">Siguiente Nivel →</button>
       </div>
     </section>
@@ -350,6 +351,7 @@ function createGame() {
     levelIdx: 0,
     grid: Array.from({ length: GRID_SIZE }, () => Array(GRID_SIZE).fill(null)),
     inventory: {},
+    bonusParts: { gear: 0, cannon: 0, shield: 0, boost: 0 },
     turn: 0,
     playerHp: 30,
     playerMaxHp: 30,
@@ -375,11 +377,17 @@ function createGame() {
     };
   }
 
-  function loadLevel(idx) {
+  function loadLevel(idx, resetBonus = false) {
+    if (resetBonus) state.bonusParts = { gear: 0, cannon: 0, shield: 0, boost: 0 };
     const lv = LEVELS[idx] || LEVELS[0];
     state.levelIdx = idx;
     state.grid = Array.from({ length: GRID_SIZE }, () => Array(GRID_SIZE).fill(null));
-    state.inventory = { ...lv.inventory };
+    state.inventory = {
+      gear: (lv.inventory.gear || 0) + (state.bonusParts.gear || 0),
+      cannon: (lv.inventory.cannon || 0) + (state.bonusParts.cannon || 0),
+      shield: (lv.inventory.shield || 0) + (state.bonusParts.shield || 0),
+      boost: (lv.inventory.boost || 0) + (state.bonusParts.boost || 0),
+    };
     state.turn = 0;
     state.playerHp = lv.playerHp;
     state.playerMaxHp = lv.playerHp;
@@ -529,12 +537,15 @@ function createGame() {
     return { dmg, shd, incoming, firedCells, status: state.status };
   }
 
-  function nextLevel() {
+  function nextLevel(bonusPart = null) {
+    if (bonusPart && state.bonusParts[bonusPart] !== undefined) {
+      state.bonusParts[bonusPart]++;
+    }
     if (state.levelIdx + 1 < LEVELS.length) {
-      loadLevel(state.levelIdx + 1);
+      loadLevel(state.levelIdx + 1, false);
       return true;
     }
-    loadLevel(0);
+    loadLevel(0, true);
     return false;
   }
 
@@ -703,6 +714,8 @@ function createClockworkAudio() {
 
       // Victory / Defeat overlay
       const ov = document.getElementById("overlay");
+      const ovRewards = document.getElementById("ov-rewards");
+      ovRewards.innerHTML = "";
       if (s.status === "victory" || s.status === "campaign_clear" || s.status === "defeat") {
         ov.classList.add("show");
         const ovTitle = document.getElementById("ov-title");
@@ -710,15 +723,26 @@ function createClockworkAudio() {
         const ovBtn = document.getElementById("ov-btn");
         if (s.status === "victory") {
           ovTitle.textContent = "¡Enemigo Derrotado!";
-          ovDesc.textContent = `${s.enemyName} cayó en ${s.turn} turnos. Desbloqueas un nuevo reto en el taller.`;
-          ovBtn.textContent = "Siguiente Nivel →";
+          ovDesc.textContent = `${s.enemyName} cayó en ${s.turn} turnos. Elige 1 pieza extra permanente para tu taller:`;
+          ovBtn.style.display = "inline-block";
+          ovBtn.textContent = "Siguiente Nivel (+1 ⚙️ Engranaje) →";
+          const choices = lv.id >= 2 ? ["cannon", "boost"] : ["cannon", "shield"];
+          for (const cid of choices) {
+            const p = PARTS[cid];
+            const rb = document.createElement("button");
+            rb.textContent = `+1 ${p.icon} ${p.short} →`;
+            rb.onclick = () => { game.nextLevel(cid); syncUI(); };
+            ovRewards.appendChild(rb);
+          }
         } else if (s.status === "campaign_clear") {
           ovTitle.textContent = "🏆 ¡Taller Dominado!";
-          ovDesc.textContent = "Completaste los 5 niveles de Biela & Bruma (Prototipo Jugable). ¡Gracias por jugar!";
+          ovDesc.textContent = "Completaste los 5 niveles de Biela & Bruma. ¡Gracias por jugar!";
+          ovBtn.style.display = "inline-block";
           ovBtn.textContent = "Volver a Jugar desde Nivel 1";
         } else {
           ovTitle.textContent = "Autómata Quebrado";
           ovDesc.textContent = "Intenta conectar un Escudo o un Turbo ×2 junto a tus Engranajes.";
+          ovBtn.style.display = "inline-block";
           ovBtn.textContent = "↺ Reintentar Nivel";
         }
       } else {

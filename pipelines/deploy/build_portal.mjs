@@ -29,12 +29,20 @@ const CATALOG_META = {
     tags: ["1 botón", "Física real", "Semilla diaria", "Web Audio"],
   },
   "biela-y-bruma": {
-    title: "Biela & Bruma (Prototipo M0)",
-    subtitle: "Placa 6×6 · Engranajes físicos · Proyecto Grande",
-    track: "Pista B · Prototipo Jugable",
+    title: "Biela & Bruma (v0.3 · Combate 4×4)",
+    subtitle: "5 niveles · Engranajes físicos · Proyecto Grande",
+    track: "Pista B · Proyecto Grande",
     blurb:
-      "Ensambla engranajes 1:1 y 1:2, bielas, muelles espirales, válvulas de vapor y lentes de ámbar sobre una placa mecánica real. Prueba sinergias y gestiona el sobrecalentamiento.",
-    tags: ["Roguelite táctico", "Engranajes físicos", "Hito M0", "Web Audio"],
+      "Conecta engranajes, cañones, escudos y multiplicadores ×2 en tu placa 4×4 para derrotar autómatas por turnos con mejoras entre niveles.",
+    tags: ["Roguelite táctico", "Engranajes físicos", "5 niveles", "Web Audio"],
+  },
+  "eco-de-cal": {
+    title: "Eco de Cal",
+    subtitle: "Un clic · 2 minutos · Semilla diaria",
+    track: "Pista A · Microjuego #2",
+    blurb:
+      "Lanza ondas luminosas sobre un estanque de tinta sumi para empujar boyas minerales y hacer chocar las del mismo tono y símbolo en acordes pentatónicos.",
+    tags: ["1 clic", "Física de ondas", "Semilla diaria", "Web Audio"],
   },
 };
 

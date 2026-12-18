@@ -1,0 +1,22 @@
+{
+  "status": "APPROVED",
+  "game": "eco-de-cal",
+  "version": "0.1.0",
+  "checked_at": "2026-12-18T15:03:21.801347+00:00",
+  "load_sec": 0.586,
+  "checks": {
+    "QA-01_clean_load_no_errors": true,
+    "QA-02_real_start": true,
+    "QA-03_real_ripples_and_merges": true,
+    "QA-04_audio_mute_toggle": true,
+    "QA-05_under_5_min": true,
+    "QA-06_visual_evidence": true
+  },
+  "metrics": {
+    "score": 9000,
+    "merges": 11,
+    "maxCombo": 8,
+    "pulsesSent": 11
+  },
+  "summary": "Eco de Cal v0.1.0 passed all 6 real Playwright QA checks."
+}

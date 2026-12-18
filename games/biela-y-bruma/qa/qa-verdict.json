@@ -2,8 +2,8 @@
   "status": "APPROVED",
   "game": "biela-y-bruma",
   "version": "0.2.0",
-  "checked_at": "2026-12-11T16:23:37.976928+00:00",
-  "load_sec": 0.635,
+  "checked_at": "2026-12-18T15:04:37.310359+00:00",
+  "load_sec": 0.559,
   "checks": {
     "QA-01_clean_load_no_errors": true,
     "QA-02_guided_gear_connects_power": true,

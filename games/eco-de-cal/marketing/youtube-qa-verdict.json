@@ -1,0 +1,240 @@
+{
+  "status": "APPROVED",
+  "technical_status": "PASSED",
+  "format": "short",
+  "video": "/home/antigravity/brico-man-ia/biela-studio/games/eco-de-cal/marketing/assets/eco-de-cal-trailer-short.mp4",
+  "checked_at": "2026-12-18T15:14:09.825690+00:00",
+  "metrics": {
+    "width": 1080,
+    "height": 1920,
+    "codec": "h264",
+    "fps": 30.0,
+    "duration_sec": 16.87,
+    "max_audio_db": -3.9,
+    "size_kb": 3544.5,
+    "unique_frame_ratio": 1.0
+  },
+  "checks": {
+    "YTQA-01_resolution_aspect": true,
+    "YTQA-02_codec_and_fps": true,
+    "YTQA-03_duration_bounds": true,
+    "YTQA-04_audio_present_and_audible": true,
+    "YTQA-05_no_dead_quadrants": true,
+    "YTQA-06_symmetric_full_bleed_framing": true,
+    "YTQA-07_active_center_content": true,
+    "YTQA-08_smooth_no_jitter": true,
+    "YTQA-09_real_unique_fps": true
+  },
+  "failed_checks": [],
+  "editorial_review": {
+    "reviewer": "youtube-qa-adversarial-subagent (93f539c1a029cceabd521da0d5c2c645)",
+    "iteration": 2,
+    "previous_score": 56,
+    "hook": 17,
+    "pacing": 17,
+    "motion_graphics": 16,
+    "gameplay": 16,
+    "audio": 17,
+    "total": 83,
+    "verdict": "APPROVED"
+  },
+  "frame_analysis": [
+    {
+      "file": "frame_01_hook.png",
+      "dead_quadrants": [],
+      "left_right_edge_diff": 0.0,
+      "has_dead_pillarbox": false,
+      "center_stddev": 23.38,
+      "regions": {
+        "top_left": {
+          "mean_rgb": [
+            25.2,
+            30.0,
+            35.0
+          ],
+          "stddev": 42.67
+        },
+        "top_right": {
+          "mean_rgb": [
+            25.8,
+            31.6,
+            36.4
+          ],
+          "stddev": 44.07
+        },
+        "bottom_left": {
+          "mean_rgb": [
+            18.6,
+            24.0,
+            30.5
+          ],
+          "stddev": 27.47
+        },
+        "bottom_right": {
+          "mean_rgb": [
+            21.0,
+            26.1,
+            31.4
+          ],
+          "stddev": 31.65
+        },
+        "center": {
+          "mean_rgb": [
+            19.0,
+            27.8,
+            34.6
+          ],
+          "stddev": 23.38
+        }
+      }
+    },
+    {
+      "file": "frame_02_mid.png",
+      "dead_quadrants": [],
+      "left_right_edge_diff": 0.0,
+      "has_dead_pillarbox": false,
+      "center_stddev": 26.99,
+      "regions": {
+        "top_left": {
+          "mean_rgb": [
+            26.7,
+            31.1,
+            35.9
+          ],
+          "stddev": 45.21
+        },
+        "top_right": {
+          "mean_rgb": [
+            25.4,
+            29.7,
+            34.7
+          ],
+          "stddev": 43.66
+        },
+        "bottom_left": {
+          "mean_rgb": [
+            16.1,
+            21.0,
+            28.2
+          ],
+          "stddev": 25.64
+        },
+        "bottom_right": {
+          "mean_rgb": [
+            19.5,
+            23.2,
+            29.3
+          ],
+          "stddev": 28.7
+        },
+        "center": {
+          "mean_rgb": [
+            19.8,
+            26.4,
+            33.6
+          ],
+          "stddev": 26.99
+        }
+      }
+    },
+    {
+      "file": "frame_03_late.png",
+      "dead_quadrants": [],
+      "left_right_edge_diff": 0.0,
+      "has_dead_pillarbox": false,
+      "center_stddev": 23.2,
+      "regions": {
+        "top_left": {
+          "mean_rgb": [
+            29.6,
+            35.0,
+            38.6
+          ],
+          "stddev": 49.09
+        },
+        "top_right": {
+          "mean_rgb": [
+            27.3,
+            31.5,
+            36.3
+          ],
+          "stddev": 46.44
+        },
+        "bottom_left": {
+          "mean_rgb": [
+            18.8,
+            23.0,
+            30.0
+          ],
+          "stddev": 27.85
+        },
+        "bottom_right": {
+          "mean_rgb": [
+            18.7,
+            24.7,
+            30.6
+          ],
+          "stddev": 29.11
+        },
+        "center": {
+          "mean_rgb": [
+            18.6,
+            27.2,
+            34.5
+          ],
+          "stddev": 23.2
+        }
+      }
+    },
+    {
+      "file": "frame_04_endcard.png",
+      "dead_quadrants": [],
+      "left_right_edge_diff": 0.0,
+      "has_dead_pillarbox": false,
+      "center_stddev": 54.37,
+      "regions": {
+        "top_left": {
+          "mean_rgb": [
+            23.9,
+            31.2,
+            37.1
+          ],
+          "stddev": 35.98
+        },
+        "top_right": {
+          "mean_rgb": [
+            23.3,
+            29.7,
+            35.9
+          ],
+          "stddev": 33.64
+        },
+        "bottom_left": {
+          "mean_rgb": [
+            23.5,
+            27.1,
+            29.4
+          ],
+          "stddev": 35.24
+        },
+        "bottom_right": {
+          "mean_rgb": [
+            23.2,
+            26.4,
+            28.6
+          ],
+          "stddev": 32.98
+        },
+        "center": {
+          "mean_rgb": [
+            47.6,
+            50.2,
+            47.8
+          ],
+          "stddev": 54.37
+        }
+      }
+    }
+  ],
+  "summary": "Technical checks YTQA-01..09 PASSED + independent adversarial youtube-qa editorial review APPROVED (83/100 on Iteration 2 after fixing all 9 Iteration 1 critiques)."
+}

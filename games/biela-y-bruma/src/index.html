@@ -168,6 +168,7 @@
       <div id="overlay" class="overlay">
         <h2 id="ov-title">¡Victoria!</h2>
         <p id="ov-desc"></p>
+        <div id="ov-rewards" style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;"></div>
         <button id="ov-btn" class="primary">Siguiente Nivel →</button>
       </div>
     </section>
@@ -281,6 +282,8 @@
 
       // Victory / Defeat overlay
       const ov = document.getElementById("overlay");
+      const ovRewards = document.getElementById("ov-rewards");
+      ovRewards.innerHTML = "";
       if (s.status === "victory" || s.status === "campaign_clear" || s.status === "defeat") {
         ov.classList.add("show");
         const ovTitle = document.getElementById("ov-title");
@@ -288,15 +291,26 @@
         const ovBtn = document.getElementById("ov-btn");
         if (s.status === "victory") {
           ovTitle.textContent = "¡Enemigo Derrotado!";
-          ovDesc.textContent = `${s.enemyName} cayó en ${s.turn} turnos. Desbloqueas un nuevo reto en el taller.`;
-          ovBtn.textContent = "Siguiente Nivel →";
+          ovDesc.textContent = `${s.enemyName} cayó en ${s.turn} turnos. Elige 1 pieza extra permanente para tu taller:`;
+          ovBtn.style.display = "inline-block";
+          ovBtn.textContent = "Siguiente Nivel (+1 ⚙️ Engranaje) →";
+          const choices = lv.id >= 2 ? ["cannon", "boost"] : ["cannon", "shield"];
+          for (const cid of choices) {
+            const p = PARTS[cid];
+            const rb = document.createElement("button");
+            rb.textContent = `+1 ${p.icon} ${p.short} →`;
+            rb.onclick = () => { game.nextLevel(cid); syncUI(); };
+            ovRewards.appendChild(rb);
+          }
         } else if (s.status === "campaign_clear") {
           ovTitle.textContent = "🏆 ¡Taller Dominado!";
-          ovDesc.textContent = "Completaste los 5 niveles de Biela & Bruma (Prototipo Jugable). ¡Gracias por jugar!";
+          ovDesc.textContent = "Completaste los 5 niveles de Biela & Bruma. ¡Gracias por jugar!";
+          ovBtn.style.display = "inline-block";
           ovBtn.textContent = "Volver a Jugar desde Nivel 1";
         } else {
           ovTitle.textContent = "Autómata Quebrado";
           ovDesc.textContent = "Intenta conectar un Escudo o un Turbo ×2 junto a tus Engranajes.";
+          ovBtn.style.display = "inline-block";
           ovBtn.textContent = "↺ Reintentar Nivel";
         }
       } else {

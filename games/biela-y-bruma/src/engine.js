@@ -138,6 +138,7 @@ export function createGame() {
     levelIdx: 0,
     grid: Array.from({ length: GRID_SIZE }, () => Array(GRID_SIZE).fill(null)),
     inventory: {},
+    bonusParts: { gear: 0, cannon: 0, shield: 0, boost: 0 },
     turn: 0,
     playerHp: 30,
     playerMaxHp: 30,
@@ -163,11 +164,17 @@ export function createGame() {
     };
   }
 
-  function loadLevel(idx) {
+  function loadLevel(idx, resetBonus = false) {
+    if (resetBonus) state.bonusParts = { gear: 0, cannon: 0, shield: 0, boost: 0 };
     const lv = LEVELS[idx] || LEVELS[0];
     state.levelIdx = idx;
     state.grid = Array.from({ length: GRID_SIZE }, () => Array(GRID_SIZE).fill(null));
-    state.inventory = { ...lv.inventory };
+    state.inventory = {
+      gear: (lv.inventory.gear || 0) + (state.bonusParts.gear || 0),
+      cannon: (lv.inventory.cannon || 0) + (state.bonusParts.cannon || 0),
+      shield: (lv.inventory.shield || 0) + (state.bonusParts.shield || 0),
+      boost: (lv.inventory.boost || 0) + (state.bonusParts.boost || 0),
+    };
     state.turn = 0;
     state.playerHp = lv.playerHp;
     state.playerMaxHp = lv.playerHp;
@@ -317,12 +324,15 @@ export function createGame() {
     return { dmg, shd, incoming, firedCells, status: state.status };
   }
 
-  function nextLevel() {
+  function nextLevel(bonusPart = null) {
+    if (bonusPart && state.bonusParts[bonusPart] !== undefined) {
+      state.bonusParts[bonusPart]++;
+    }
     if (state.levelIdx + 1 < LEVELS.length) {
-      loadLevel(state.levelIdx + 1);
+      loadLevel(state.levelIdx + 1, false);
       return true;
     }
-    loadLevel(0);
+    loadLevel(0, true);
     return false;
   }
 
