@@ -209,6 +209,16 @@ def upload_via_make(
     tags: list[str],
     privacy: str,
 ) -> tuple[int, str]:
+    # Safety guard: verify video_url is live (HTTP 200) BEFORE calling Make so Make never auto-pauses on 404!
+    head_req = urllib.request.Request(video_url, method="HEAD")
+    try:
+        with urllib.request.urlopen(head_req, timeout=15) as hresp:
+            if hresp.status >= 400:
+                raise RuntimeError(f"video_url returned HTTP {hresp.status}")
+    except Exception as e:
+        print(f"BLOQUEADO: video_url no accesible todavía ({video_url}): {e}. No se dispara Make.com.", file=sys.stderr)
+        sys.exit(6)
+
     payload = {
         "video_url": video_url,
         "title": title,
